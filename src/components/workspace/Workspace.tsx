@@ -1,0 +1,125 @@
+import { useRef, useState } from 'react';
+import { create_article } from '../../db/articles';
+import { useAutosave } from '../../hooks/useAutosave';
+import { create_asset_markdown } from '../../services/markdown.service';
+import { export_element_to_pdf, to_pdf_filename } from '../../services/pdf-export.service';
+import {
+  build_share_url,
+  is_share_url_too_long,
+} from '../../services/url-sharing.service';
+import { useWorkspaceStore } from '../../store/workspace-store';
+import type { Asset } from '../../types/asset';
+import { AssetManager } from '../assets/AssetManager';
+import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEditor';
+import { DocumentPreview } from '../preview/DocumentPreview';
+import { Toolbar } from './Toolbar';
+
+export function Workspace() {
+  const article_id = useWorkspaceStore((state) => state.article_id);
+  const title = useWorkspaceStore((state) => state.title);
+  const content = useWorkspaceStore((state) => state.content);
+  const saved_at = useWorkspaceStore((state) => state.saved_at);
+  const is_saving = useWorkspaceStore((state) => state.is_saving);
+  const save_error = useWorkspaceStore((state) => state.save_error);
+  const set_article = useWorkspaceStore((state) => state.set_article);
+  const set_title = useWorkspaceStore((state) => state.set_title);
+  const set_content = useWorkspaceStore((state) => state.set_content);
+  const [status_message, set_status_message] = useState<string | null>(null);
+  const [is_exporting, set_exporting] = useState(false);
+  const preview_ref = useRef<HTMLElement>(null);
+  const editor_ref = useRef<MarkdownEditorHandle>(null);
+
+  useAutosave(article_id, title, content);
+
+  const word_count = content.trim() ? content.trim().split(/\s+/).length : 0;
+
+  async function handle_new_article() {
+    set_status_message(null);
+
+    try {
+      const article = await create_article();
+      set_article(article);
+      set_status_message('New article created.');
+    } catch {
+      set_status_message('A new article could not be created.');
+    }
+  }
+
+  async function handle_share() {
+    set_status_message(null);
+
+    try {
+      const url = build_share_url(content);
+
+      if (is_share_url_too_long(url)) {
+        set_status_message('This article is too long for a share link. Export a PDF instead.');
+        return;
+      }
+
+      await navigator.clipboard.writeText(url);
+      set_status_message('Share link copied to the clipboard.');
+    } catch {
+      set_status_message(
+        'The share link could not be copied. Check clipboard permissions and try again.',
+      );
+    }
+  }
+
+  async function handle_export() {
+    if (!preview_ref.current) {
+      return;
+    }
+
+    set_status_message(null);
+    set_exporting(true);
+
+    try {
+      await export_element_to_pdf(preview_ref.current, to_pdf_filename(title));
+    } catch {
+      set_status_message('The PDF could not be generated. Try again.');
+    } finally {
+      set_exporting(false);
+    }
+  }
+
+  function handle_insert_asset(asset: Asset) {
+    editor_ref.current?.insert_text(create_asset_markdown(asset));
+  }
+
+  return (
+    <div className="min-h-dvh bg-neutral-100 text-neutral-900">
+      <Toolbar
+        title={title}
+        on_title_change={set_title}
+        is_saving={is_saving}
+        saved_at={saved_at}
+        save_error={save_error}
+        on_new_article={handle_new_article}
+        on_share={handle_share}
+        on_export={handle_export}
+        is_exporting={is_exporting}
+        status_message={status_message}
+      />
+
+      <main className="mx-auto grid max-w-[1600px] gap-4 p-4 lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="min-h-0 min-w-0 lg:h-[calc(100dvh-7.5rem)]">
+          <AssetManager on_insert={handle_insert_asset} />
+        </div>
+
+        <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white lg:h-[calc(100dvh-7.5rem)]">
+          <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+            <h2 className="title-3 text-neutral-900">Editor</h2>
+            <span className="caption-4 text-neutral-500">{word_count} words</span>
+          </div>
+          <div className="min-h-0 flex-1">
+            <MarkdownEditor ref={editor_ref} value={content} on_change={set_content} />
+          </div>
+        </section>
+
+        <div className="h-[70vh] min-h-0 min-w-0 lg:h-[calc(100dvh-7.5rem)]">
+          <DocumentPreview content={content} preview_ref={preview_ref} />
+        </div>
+      </main>
+    </div>
+  );
+}

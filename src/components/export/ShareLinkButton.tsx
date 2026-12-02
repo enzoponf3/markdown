@@ -1,0 +1,12 @@
+interface ShareLinkButtonProps {
+  on_share: () => void;
+  disabled?: boolean;
+}
+
+export function ShareLinkButton({ on_share, disabled = false }: ShareLinkButtonProps) {
+  return (
+    <button type="button" className="button-base button-secondary" onClick={on_share} disabled={disabled}>
+      Share link
+    </button>
+  );
+}

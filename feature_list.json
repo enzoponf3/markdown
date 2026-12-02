@@ -1,0 +1,115 @@
+{
+    "project": "markdown",
+    "description": "Local first markdown article editor: create, preview and share markdown documents.",
+    "rules": {
+        "one_feature_at_a_time": true,
+        "require_tests_to_close": true,
+        "valid_status": [
+            "pending",
+            "in_progress",
+            "done",
+            "blocked"
+        ]
+    },
+    "features": [
+        {
+            "id": 1,
+            "name": "project_scaffolding",
+            "title": "Scaffold React, Vite, TypeScript, Tailwind CSS and Vitest",
+            "description": "Bootstrap the local first markdown editor with the toolchain, the three panel workspace shell, Zustand state, Dexie persistence, CodeMirror editor, Markdown preview, URL sharing and PDF export modules described in docs/initial-exploration.md.",
+            "acceptance": [
+                "package.json defines react, vite, typescript, tailwindcss, @tailwindcss/vite and vitest",
+                "vite.config.ts registers the React and Tailwind Vite plugins",
+                "src/app/App.tsx renders a three panel workspace",
+                "src/ follows the structure in docs/initial-exploration.md",
+                "tests/ contains a Vitest suite and `npm test` passes",
+                "./init.sh finishes with exit code 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 2,
+            "name": "asset_management",
+            "title": "Complete asset management",
+            "description": "Finish image upload, local persistence and deletion flows for the Asset Manager.",
+            "acceptance": [
+                "Drag and drop uploads accept PNG, JPG, JPEG, WebP and SVG files",
+                "Images are stored as Blobs in IndexedDB",
+                "The Asset Manager copies and inserts `asset:` references",
+                "Deleting an asset removes its stored Blob",
+                "Tests cover validation, persistence and deletion"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 3,
+            "name": "markdown_editor",
+            "title": "Complete the Markdown editor",
+            "description": "Harden the CodeMirror 6 editing experience.",
+            "acceptance": [
+                "Markdown syntax highlighting, line numbers and keyboard shortcuts work",
+                "GitHub Flavored Markdown is supported",
+                "Image references can be inserted from the Asset Manager",
+                "Autosave persists title and content without data loss",
+                "Tests cover autosave behavior"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 4,
+            "name": "document_preview",
+            "title": "Complete the document preview",
+            "description": "Harden the live Markdown rendering pipeline.",
+            "acceptance": [
+                "Headings, paragraphs, lists, blockquotes and code blocks render",
+                "Tables and task lists render through Remark GFM",
+                "HTML is sanitized before rendering",
+                "Local `asset:` image references resolve from IndexedDB",
+                "Tests cover Markdown to HTML rendering"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 5,
+            "name": "url_sharing",
+            "title": "Complete URL sharing",
+            "description": "Harden article sharing through UTF-8 Base64URL encoded URLs.",
+            "acceptance": [
+                "Share links use UTF-8 Base64URL encoding in the URL fragment",
+                "Opening a share link imports the article into the editor",
+                "URLs over the supported size show a warning",
+                "Unicode and special Markdown characters survive a round trip",
+                "Tests cover encoding, decoding and invalid input"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 6,
+            "name": "pdf_export",
+            "title": "Complete PDF generation",
+            "description": "Harden PDF export with local images, pagination and download.",
+            "acceptance": [
+                "The rendered document exports as a downloadable PDF",
+                "Local images are embedded in the file",
+                "Headings, paragraphs, lists and tables preserve their formatting",
+                "Long documents paginate across pages",
+                "Tests cover pagination and file naming"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 7,
+            "name": "finalization",
+            "title": "Finalize local persistence and feedback",
+            "description": "Validate persistence, recovery, sharing and error feedback across the application.",
+            "acceptance": [
+                "Articles and assets survive a page reload",
+                "Article recovery works after a failed save",
+                "Share links work across browsers",
+                "PDF output is validated",
+                "Errors surface inline with actionable messages"
+            ],
+            "status": "pending"
+        }
+    ]
+}
