@@ -9,9 +9,15 @@ import { AssetUploader } from './AssetUploader';
 
 interface AssetManagerProps {
   on_insert: (asset: Asset) => void;
+  is_collapsed: boolean;
+  on_toggle_collapsed: () => void;
 }
 
-export function AssetManager({ on_insert }: AssetManagerProps) {
+export function AssetManager({
+  on_insert,
+  is_collapsed,
+  on_toggle_collapsed,
+}: AssetManagerProps) {
   const assets = useWorkspaceStore((state) => state.assets);
   const set_assets = useWorkspaceStore((state) => state.set_assets);
   const remove_asset = useWorkspaceStore((state) => state.remove_asset);
@@ -71,31 +77,73 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
     }
   }
 
+  if (is_collapsed) {
+    return (
+      <aside
+        id="assets-panel"
+        className="flex h-full min-h-0 min-w-0 flex-row items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-surface px-3 py-2 lg:flex-col lg:px-0 lg:py-3"
+      >
+        <button
+          type="button"
+          className="button-base button-ghost size-8 p-0"
+          aria-label="Expand images panel"
+          aria-expanded={false}
+          aria-controls="assets-panel"
+          onClick={on_toggle_collapsed}
+        >
+          <span aria-hidden="true" className="text-lg leading-none">
+            ›
+          </span>
+        </button>
+        <span className="caption-4 uppercase tracking-widest text-ink-subtle lg:[writing-mode:vertical-rl]">
+          Images
+        </span>
+      </aside>
+    );
+  }
+
   return (
-    <aside className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-      <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
-        <h2 className="title-3 text-neutral-900">Assets</h2>
-        <span className="caption-4 text-neutral-500">{assets.length}</span>
+    <aside
+      id="assets-panel"
+      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+    >
+      <div className="flex items-center justify-between border-b border-line px-4 py-3">
+        <h2 className="title-3 text-ink">Assets</h2>
+        <div className="flex items-center gap-2">
+          <span className="caption-4 text-ink-subtle">{assets.length}</span>
+          <button
+            type="button"
+            className="button-base button-ghost size-8 p-0"
+            aria-label="Collapse images panel"
+            aria-expanded={true}
+            aria-controls="assets-panel"
+            onClick={on_toggle_collapsed}
+          >
+            <span aria-hidden="true" className="text-lg leading-none">
+              ‹
+            </span>
+          </button>
+        </div>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         <AssetUploader on_files={handle_files} is_uploading={is_uploading} />
 
         {error ? (
-          <p className="caption-2 text-red-700" role="alert">
+          <p className="caption-2 text-danger" role="alert">
             {error}
           </p>
         ) : null}
 
         {status_message ? (
-          <p className="caption-2 text-neutral-600" role="status">
+          <p className="caption-2 text-ink-muted" role="status">
             {status_message}
           </p>
         ) : null}
 
         {assets.length === 0 ? (
-          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
-            <p className="title-4 text-neutral-900">No images yet</p>
-            <p className="body-6 mt-1 text-neutral-600">
+          <div className="rounded-xl border border-line bg-surface-muted p-4">
+            <p className="title-4 text-ink">No images yet</p>
+            <p className="body-6 mt-1 text-ink-muted">
               Drop an image to build a reference you can insert into the article.
             </p>
           </div>

@@ -5,9 +5,64 @@
   --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 }
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-code-surface: var(--code-surface);
+  --color-code-ink: var(--code-ink);
+}
+
+:root {
+  color-scheme: light;
+
+  --canvas: #eeeeee;
+  --surface: #ffffff;
+  --surface-muted: hsl(0 0% 95%);
+  --line: hsl(0 0% 88%);
+  --line-strong: hsl(0 0% 78%);
+  --ink: #000000;
+  --ink-muted: hsl(0 0% 32%);
+  --ink-subtle: hsl(0 0% 45%);
+  --primary: hsl(350 90% 42%);
+  --primary-hover: hsl(350 90% 34%);
+  --on-primary: #ffffff;
+  --danger: hsl(0 72% 40%);
+  --code-surface: hsl(0 0% 9%);
+  --code-ink: hsl(0 0% 96%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: hsl(0 0% 3%);
+  --surface: hsl(0 0% 7%);
+  --surface-muted: hsl(0 0% 11%);
+  --line: hsl(0 0% 17%);
+  --line-strong: hsl(0 0% 30%);
+  --ink: #ffffff;
+  --ink-muted: hsl(0 0% 72%);
+  --ink-subtle: hsl(0 0% 58%);
+  --primary: hsl(350 90% 49%);
+  --primary-hover: hsl(350 90% 60%);
+  --on-primary: #ffffff;
+  --danger: hsl(0 72% 66%);
+  --code-surface: hsl(0 0% 12%);
+  --code-ink: hsl(0 0% 96%);
+}
+
 @layer base {
   html {
-    @apply bg-neutral-100 text-neutral-900 antialiased;
+    @apply bg-canvas text-ink antialiased;
   }
 
   body {
@@ -15,7 +70,19 @@
   }
 
   ::selection {
-    @apply bg-neutral-900 text-white;
+    background-color: var(--primary);
+    color: var(--canvas);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(2px);
   }
 }
 
@@ -77,24 +144,24 @@
   }
 
   .button-primary {
-    @apply bg-neutral-900 text-white hover:bg-neutral-700 focus-visible:outline-neutral-900;
+    @apply bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-primary;
   }
 
   .button-secondary {
-    @apply border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-100 focus-visible:outline-neutral-900;
+    @apply border border-line bg-surface text-ink hover:bg-surface-muted focus-visible:outline-primary;
   }
 
   .button-ghost {
-    @apply text-neutral-700 hover:bg-neutral-100 focus-visible:outline-neutral-900;
+    @apply text-ink-muted hover:bg-surface-muted focus-visible:outline-primary;
   }
 
   .asset-missing {
-    @apply inline-flex rounded-lg border border-dashed border-neutral-300 px-3 py-2 text-sm text-neutral-500;
+    @apply inline-flex rounded-lg border border-dashed border-line-strong px-3 py-2 text-sm text-ink-subtle;
   }
 }
 
 .markdown-body {
-  @apply text-base text-neutral-800;
+  @apply text-base text-ink;
 }
 
 .markdown-body > * + * {
@@ -102,19 +169,19 @@
 }
 
 .markdown-body h1 {
-  @apply mt-8 mb-4 text-4xl font-semibold tracking-tight text-balance text-neutral-900;
+  @apply mt-8 mb-4 text-4xl font-semibold tracking-tight text-balance text-ink;
 }
 
 .markdown-body h2 {
-  @apply mt-8 mb-3 text-3xl font-semibold tracking-tight text-balance text-neutral-900;
+  @apply mt-8 mb-3 text-3xl font-semibold tracking-tight text-balance text-ink;
 }
 
 .markdown-body h3 {
-  @apply mt-6 mb-2 text-2xl font-semibold tracking-tight text-neutral-900;
+  @apply mt-6 mb-2 text-2xl font-semibold tracking-tight text-ink;
 }
 
 .markdown-body h4 {
-  @apply mt-6 mb-2 text-xl font-semibold tracking-tight text-neutral-900;
+  @apply mt-6 mb-2 text-xl font-semibold tracking-tight text-ink;
 }
 
 .markdown-body p {
@@ -122,7 +189,7 @@
 }
 
 .markdown-body a {
-  @apply underline underline-offset-2 hover:text-neutral-600;
+  @apply underline underline-offset-2 hover:text-primary;
 }
 
 .markdown-body ul {
@@ -142,15 +209,15 @@
 }
 
 .markdown-body blockquote {
-  @apply border-l-4 border-neutral-300 pl-4 text-neutral-600;
+  @apply border-l-4 border-line-strong pl-4 text-ink-muted;
 }
 
 .markdown-body code {
-  @apply rounded bg-neutral-100 px-1 py-0.5 font-mono text-sm text-neutral-900;
+  @apply rounded bg-surface-muted px-1 py-0.5 font-mono text-sm text-ink;
 }
 
 .markdown-body pre {
-  @apply overflow-x-auto rounded-xl bg-neutral-900 p-4 text-neutral-100;
+  @apply overflow-x-auto rounded-xl bg-code-surface p-4 text-code-ink;
 }
 
 .markdown-body pre code {
@@ -158,7 +225,7 @@
 }
 
 .markdown-body img {
-  @apply max-w-full rounded-xl border border-neutral-200;
+  @apply max-w-full rounded-xl border border-line;
 }
 
 .markdown-body table {
@@ -167,15 +234,15 @@
 
 .markdown-body th,
 .markdown-body td {
-  @apply border border-neutral-200 px-3 py-2 align-top;
+  @apply border border-line px-3 py-2 align-top;
 }
 
 .markdown-body th {
-  @apply bg-neutral-50 font-semibold text-neutral-900;
+  @apply bg-surface-muted font-semibold text-ink;
 }
 
 .markdown-body hr {
-  @apply my-8 border-neutral-200;
+  @apply my-8 border-line;
 }
 
 .markdown-body ul:has(input[type="checkbox"]) {
@@ -183,5 +250,5 @@
 }
 
 .markdown-body input[type="checkbox"] {
-  @apply mr-2 align-middle accent-neutral-900;
+  @apply mr-2 align-middle accent-primary;
 }

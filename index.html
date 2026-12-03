@@ -3,7 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="theme-color" content="#eeeeee" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'light';
+
+        try {
+          var stored = localStorage.getItem('markdown-theme');
+          var prefers_dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (prefers_dark) {
+            theme = 'dark';
+          }
+        } catch (error) {
+          theme = 'light';
+        }
+
+        root.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#080808' : '#eeeeee');
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="A local first workspace to write, preview and share Markdown articles."

@@ -134,7 +134,7 @@
                 "On click will close the keyboard (if necessary) and show a modal",
                 "The modal will contain the markdown notation, the text will reflect the styling so the user understand visually how the characters modify the view"
             ],
-            "status": "pending"
+            "status": "done"
         },
         {
             "id": 10,
@@ -144,7 +144,7 @@
             "acceptance": [
                 "Add a button to collapse/expand the images panel"
             ],
-            "status": "pending"
+            "status": "done"
         },
         {
             "id": 11,
@@ -158,7 +158,7 @@
                 "When text is selected the color will be inverted and the background of it will be the primary",
                 "The default theme will follow the system, but it can be toggled using a button located in the toolbar"
             ],
-            "status": "pending"
+            "status": "in_progress"
         }
     ]
 }

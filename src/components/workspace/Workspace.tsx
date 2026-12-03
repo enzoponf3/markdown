@@ -18,6 +18,7 @@ import type { Asset } from '../../types/asset';
 import { AssetManager } from '../assets/AssetManager';
 import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEditor';
 import { SlashTriggerButton } from '../editor/SlashTriggerButton';
+import { HelpButton } from '../help/HelpButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
 import { Toolbar } from './Toolbar';
 
@@ -34,6 +35,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   const [status_message, set_status_message] = useState<string | null>(initial_notice);
   const [is_exporting, set_exporting] = useState(false);
   const [slash_trigger, set_slash_trigger] = useState(DEFAULT_SLASH_TRIGGER);
+  const [is_assets_collapsed, set_assets_collapsed] = useState(false);
   const preview_ref = useRef<HTMLElement>(null);
   const editor_ref = useRef<MarkdownEditorHandle>(null);
 
@@ -105,8 +107,12 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
     editor_ref.current?.insert_text(create_asset_markdown(asset));
   }
 
+  function toggle_assets_panel() {
+    set_assets_collapsed((collapsed) => !collapsed);
+  }
+
   return (
-    <div className="min-h-dvh bg-neutral-100 text-neutral-900">
+    <div className="min-h-dvh bg-canvas text-ink">
       <Toolbar
         title={title}
         on_title_change={set_title}
@@ -121,16 +127,26 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         status_message={status_message}
       />
 
-      <main className="mx-auto grid max-w-[1600px] gap-4 p-4 lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]">
+      <main
+        className={`mx-auto grid max-w-[1600px] gap-4 p-4 ${
+          is_assets_collapsed
+            ? 'lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)]'
+            : 'lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]'
+        }`}
+      >
         <div className="min-h-0 min-w-0 lg:h-[calc(100dvh-7.5rem)]">
-          <AssetManager on_insert={handle_insert_asset} />
+          <AssetManager
+            on_insert={handle_insert_asset}
+            is_collapsed={is_assets_collapsed}
+            on_toggle_collapsed={toggle_assets_panel}
+          />
         </div>
 
-        <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white lg:h-[calc(100dvh-7.5rem)]">
-          <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
-            <h2 className="title-3 text-neutral-900">Editor</h2>
+        <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:h-[calc(100dvh-7.5rem)]">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+            <h2 className="title-3 text-ink">Editor</h2>
             <div className="flex items-center gap-3">
-              <span className="caption-4 text-neutral-500">{word_count} words</span>
+              <span className="caption-4 text-ink-subtle">{word_count} words</span>
               <SlashTriggerButton
                 trigger={slash_trigger}
                 on_trigger_change={set_slash_trigger}
@@ -151,6 +167,8 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
           <DocumentPreview content={content} preview_ref={preview_ref} />
         </div>
       </main>
+
+      <HelpButton />
     </div>
   );
 }

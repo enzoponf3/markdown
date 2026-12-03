@@ -102,7 +102,7 @@ export function App() {
 function LoadingScreen() {
   return (
     <main
-      className="min-h-dvh bg-neutral-100 p-4"
+      className="min-h-dvh bg-canvas p-4"
       aria-busy="true"
       aria-label="Loading workspace"
     >
@@ -110,7 +110,7 @@ function LoadingScreen() {
         {['assets', 'editor', 'preview'].map((panel) => (
           <div
             key={panel}
-            className="h-[60vh] animate-pulse rounded-2xl border border-neutral-200 bg-white"
+            className="h-[60vh] animate-pulse rounded-2xl border border-line bg-surface"
           />
         ))}
       </div>
@@ -120,11 +120,11 @@ function LoadingScreen() {
 
 function ErrorScreen({ message }: { message: string }) {
   return (
-    <main className="grid min-h-dvh place-items-center bg-neutral-100 px-4">
-      <div className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-8">
-        <p className="caption-4 uppercase tracking-widest text-neutral-500">Workspace error</p>
-        <h1 className="heading-4 mt-3 text-neutral-900">The workspace could not be loaded</h1>
-        <p className="body-3 mt-3 text-neutral-600">{message}</p>
+    <main className="grid min-h-dvh place-items-center bg-canvas px-4">
+      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-8">
+        <p className="caption-4 uppercase tracking-widest text-ink-subtle">Workspace error</p>
+        <h1 className="heading-4 mt-3 text-ink">The workspace could not be loaded</h1>
+        <p className="body-3 mt-3 text-ink-muted">{message}</p>
         <button
           type="button"
           className="button-base button-primary mt-6"

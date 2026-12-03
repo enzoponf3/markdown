@@ -144,3 +144,65 @@
 - Declared the directly imported `@codemirror/state` dependency explicitly.
 - `npm test` passes 95 tests, `npm run build` passes and `./init.sh` finishes
   with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-03 - Feature 9: help
+
+- Status: done.
+- Added `src/components/help/help-entries.ts` with notation/preview entries for
+  headings, bold, italic, inline code, links, bullet/numbered/task lists,
+  blockquotes, separators, code blocks, tables and local images.
+- Added `HelpButton`: a fixed circular trigger at the bottom right that blurs
+  the active editor control (dismissing the on-screen keyboard) and opens a
+  native `<dialog>` modal. The dialog renders the raw notation beside styled
+  previews, with a labelled h1, visible close controls and native focus handling.
+- Added backdrop styling, `overscroll-behavior` containment, `closedby="any"`
+  and a pointer-based light-dismiss fallback for browsers without `closedby`.
+- Added `tests/test_help.ts` covering content completeness, unique notation and
+  the rendered trigger/dialog markup.
+- `npm test` passes 98 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-03 - Feature 10: collapsible-images
+
+- Status: done.
+- Added a collapse control to the Assets panel header and an expand control on
+  a slim rail, with `aria-expanded` and `aria-controls` on both states.
+- Lifted the collapsed state into `Workspace`; the desktop grid switches
+  between the 17.5rem panel and a 3.5rem rail, and the mobile layout keeps a
+  compact horizontal rail.
+- Added `tests/test_asset_panel.ts` covering the collapsed and expanded markup.
+- `npm test` passes 100 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-03 - Feature 11: themes
+
+- Status: done.
+- Added `src/services/theme.service.ts` with theme resolution (stored
+  preference, otherwise system), toggling, storage guards and root application.
+- Added `useTheme`: follows `prefers-color-scheme` until the user toggles,
+  persists the choice in `localStorage` under `markdown-theme`, keeps the meta
+  `theme-color` in sync and reacts to live OS theme changes.
+- Added `ThemeToggleButton` to the toolbar with an accessible label and a
+  sun/moon icon that reflects the target theme.
+- Replaced the neutral palette with semantic tokens in `globals.css`
+  (`canvas`, `surface`, `line`, `ink`, `primary`, ...): light uses
+  `hsl(350 90% 42%)`, `#eeeeee` and black; dark uses `hsl(350 90% 49%)`,
+  `hsl(0 0% 3%)` and white. Selection uses the primary background with the
+  canvas color as text. All components and the CodeMirror theme now use them.
+- Added an inline boot script in `index.html` so the stored/system theme is
+  applied before the first paint (no flash of the wrong theme).
+- Added `tests/test_theme.ts` covering resolution, persistence failures,
+  applying the theme, the toolbar button and the required palettes/selection.
+- `npm test` passes 115 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
+
+### Follow-up: editor selection and caret
+
+- CodeMirror's base theme rules (`.cm-selectionBackground`, `&dark .cm-cursor`)
+  outranked the custom theme, so the editor kept its default bluish/gray
+  selection. The selection layer now sets `var(--primary) !important` and
+  selected text uses `var(--canvas)`, matching the page `::selection`.
+- The drawn caret and drop cursor now use the primary color, so the editor
+  accent follows the dark theme primary instead of the base white cursor.
+- Added a regression test for the editor selection/caret rules; `npm test`
+  passes 116 tests and `npm run build` passes.

@@ -28,18 +28,18 @@ export function AssetUploader({ on_files, is_uploading }: AssetUploaderProps) {
         {...getRootProps({ role: 'button', 'aria-label': 'Upload images' })}
         className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-4 py-6 text-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isDragActive
-            ? 'border-neutral-900 bg-neutral-100'
-            : 'border-neutral-300 bg-neutral-50 hover:bg-neutral-100'
+            ? 'border-primary bg-surface-muted'
+            : 'border-line-strong bg-surface-muted hover:border-primary'
         }`}
       >
         <input {...getInputProps()} />
-        <p className="title-4 text-neutral-900">
+        <p className="title-4 text-ink">
           {is_uploading ? 'Uploading images' : 'Drop images here'}
         </p>
-        <p className="caption-2 text-neutral-500">PNG, JPG, WebP, or SVG up to 20 MB</p>
+        <p className="caption-2 text-ink-subtle">PNG, JPG, WebP, or SVG up to 20 MB</p>
       </div>
       {rejection ? (
-        <p className="caption-2 mt-2 text-red-700" role="alert">
+        <p className="caption-2 mt-2 text-danger" role="alert">
           {rejection}
         </p>
       ) : null}

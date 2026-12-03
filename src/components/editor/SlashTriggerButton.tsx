@@ -61,7 +61,7 @@ export function SlashTriggerButton({
         onClick={() => (is_open ? close_settings() : open_settings())}
       >
         Slash key
-        <span className="rounded bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-700">
+        <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-muted">
           {trigger}
         </span>
       </button>
@@ -70,10 +70,10 @@ export function SlashTriggerButton({
         <div
           role="dialog"
           aria-label="Slash trigger settings"
-          className="absolute right-0 top-full z-20 mt-2 w-64 rounded-xl border border-neutral-200 bg-white p-3 shadow-xl"
+          className="absolute right-0 top-full z-20 mt-2 w-64 rounded-xl border border-line bg-surface p-3 shadow-xl"
         >
           <form className="flex flex-col gap-3" onSubmit={handle_submit}>
-            <label className="title-4 text-neutral-900" htmlFor="slash-trigger-input">
+            <label className="title-4 text-ink" htmlFor="slash-trigger-input">
               Trigger key
             </label>
             <input
@@ -81,14 +81,14 @@ export function SlashTriggerButton({
               value={draft}
               onChange={(event) => set_draft(event.target.value)}
               autoFocus
-              className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 font-mono text-sm text-neutral-900 focus-visible:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+              className="w-full rounded-lg border border-line-strong bg-surface px-3 py-2 font-mono text-sm text-ink focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-ink-subtle">
               Use a single character. Type it at the start of a line to open the menu.
             </p>
 
             {error ? (
-              <p className="text-sm text-red-700" role="alert">
+              <p className="text-sm text-danger" role="alert">
                 {error}
               </p>
             ) : null}

@@ -1,4 +1,6 @@
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import { Prec } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
@@ -30,11 +32,17 @@ interface SlashMenuState {
   position: { left: number; top: number };
 }
 
+const MARKDOWN_HIGHLIGHT_STYLE = HighlightStyle.define([
+  { tag: tags.url, color: 'var(--primary)' },
+  { tag: tags.atom, color: 'var(--primary)' },
+]);
+
 const EDITOR_THEME = EditorView.theme({
   '&': {
     height: '100%',
     backgroundColor: 'transparent',
-    color: '#171717',
+    color: 'var(--ink)',
+    caretColor: 'var(--primary)',
   },
   '&.cm-focused': {
     outline: 'none',
@@ -47,13 +55,25 @@ const EDITOR_THEME = EditorView.theme({
   '.cm-content': {
     padding: '16px 0',
   },
+  '.cm-content ::selection, .cm-content::selection': {
+    color: 'var(--canvas)',
+  },
+  '.cm-selectionBackground': {
+    backgroundColor: 'var(--primary) !important',
+  },
+  '.cm-cursor, .cm-dropCursor': {
+    borderLeftColor: 'var(--primary)',
+  },
+  '&.cm-focused > .cm-scroller > .cm-cursorLayer .cm-cursor': {
+    borderLeftColor: 'var(--primary)',
+  },
   '.cm-gutters': {
     backgroundColor: 'transparent',
     border: 'none',
-    color: '#a3a3a3',
+    color: 'var(--ink-subtle)',
   },
   '.cm-activeLine': {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: 'var(--surface-muted)',
   },
   '.cm-activeLineGutter': {
     backgroundColor: 'transparent',
@@ -191,6 +211,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
         extensions: [
           basicSetup,
           markdown({ base: markdownLanguage }),
+          syntaxHighlighting(MARKDOWN_HIGHLIGHT_STYLE),
           EditorView.lineWrapping,
           EDITOR_THEME,
           EditorView.updateListener.of((update) => {
