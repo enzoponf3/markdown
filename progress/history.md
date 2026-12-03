@@ -114,3 +114,33 @@
   actionable failure message; extended the autosave and PDF suites.
 - `npm test` passes 74 tests, `npm run build` passes and `./init.sh` finishes
   with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-03 - Feature 8: slash-commands
+
+- Status: done.
+- Added `src/services/slash-command.service.ts` with the block catalog (text,
+  three heading levels, bullet list, numbered list, blockquote, separator and
+  image), trigger validation, line-start query detection, filtering and
+  insertion/cursor math.
+- Added the `SlashTriggerButton` (single-character trigger settings, default
+  `/`) and `SlashCommandMenu` components in `src/components/editor/`.
+- Wired the menu into `MarkdownEditor`: typing the trigger at the start of a
+  line opens the filtered dropdown, arrow keys navigate, Enter/Tab inserts the
+  selected block and Escape dismisses it. Insertions replace the trigger query
+  and leave the cursor (or the image alt-text selection) ready for typing.
+- Added `tests/test_slash_command.ts` covering trigger validation, detection,
+  filtering, insertion ranges, cursor placement, invalid ranges and catalog
+  integrity.
+- `npm test` passes 95 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-03 - Feature 8 follow-up: slash menu keyboard navigation
+
+- Status: done (regression fixed).
+- Arrow keys were being consumed by CodeMirror's default keymap (`ArrowDown`
+  is bound with `preventDefault`). The slash menu keydown handler is now
+  registered with `Prec.highest`, so ArrowUp/ArrowDown, Enter/Tab and Escape
+  reach the menu before the editor keymap.
+- Declared the directly imported `@codemirror/state` dependency explicitly.
+- `npm test` passes 95 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.

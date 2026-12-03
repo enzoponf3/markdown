@@ -3,6 +3,7 @@ import { create_article } from '../../db/articles';
 import { useAutosave } from '../../hooks/useAutosave';
 import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
 import { create_asset_markdown } from '../../services/markdown.service';
+import { DEFAULT_SLASH_TRIGGER } from '../../services/slash-command.service';
 import {
   export_element_to_pdf,
   PdfExportError,
@@ -16,6 +17,7 @@ import { useWorkspaceStore } from '../../store/workspace-store';
 import type { Asset } from '../../types/asset';
 import { AssetManager } from '../assets/AssetManager';
 import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEditor';
+import { SlashTriggerButton } from '../editor/SlashTriggerButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
 import { Toolbar } from './Toolbar';
 
@@ -31,6 +33,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   const set_content = useWorkspaceStore((state) => state.set_content);
   const [status_message, set_status_message] = useState<string | null>(initial_notice);
   const [is_exporting, set_exporting] = useState(false);
+  const [slash_trigger, set_slash_trigger] = useState(DEFAULT_SLASH_TRIGGER);
   const preview_ref = useRef<HTMLElement>(null);
   const editor_ref = useRef<MarkdownEditorHandle>(null);
 
@@ -124,12 +127,23 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         </div>
 
         <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white lg:h-[calc(100dvh-7.5rem)]">
-          <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+          <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
             <h2 className="title-3 text-neutral-900">Editor</h2>
-            <span className="caption-4 text-neutral-500">{word_count} words</span>
+            <div className="flex items-center gap-3">
+              <span className="caption-4 text-neutral-500">{word_count} words</span>
+              <SlashTriggerButton
+                trigger={slash_trigger}
+                on_trigger_change={set_slash_trigger}
+              />
+            </div>
           </div>
           <div className="min-h-0 flex-1">
-            <MarkdownEditor ref={editor_ref} value={content} on_change={set_content} />
+            <MarkdownEditor
+              ref={editor_ref}
+              value={content}
+              on_change={set_content}
+              slash_trigger={slash_trigger}
+            />
           </div>
         </section>
 

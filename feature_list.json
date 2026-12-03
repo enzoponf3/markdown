@@ -110,6 +110,55 @@
                 "Errors surface inline with actionable messages"
             ],
             "status": "done"
+        },
+        {
+            "id": 8,
+            "name": "slash-commands",
+            "title": "Slash commands into the editor",
+            "description": "Add slash commands to improve user experience.",
+            "acceptance": [
+                "Two new components will be added, slash trigger button and slash dropdown menu, by default /",
+                "The slash trigger button will be used to configure the key that will trigger the menu",
+                "The dropdown menu will show the basic items that can be added to the editor, text, headings, bullet list, numbered lists, blockquote, separator, image",
+                "After the selection the corresponding characters will added and the cursor will be ready for the user to start typing"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 9,
+            "name": "help",
+            "title": "Help button",
+            "description": "Add a help button.",
+            "acceptance": [
+                "A fixed circular help button will be added at the right bottom of the screen.",
+                "On click will close the keyboard (if necessary) and show a modal",
+                "The modal will contain the markdown notation, the text will reflect the styling so the user understand visually how the characters modify the view"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 10,
+            "name": "collapsible-images",
+            "title": "Collapsible images panel",
+            "description": "Add a button to collapse and expand the images panel.",
+            "acceptance": [
+                "Add a button to collapse/expand the images panel"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 11,
+            "name": "themes",
+            "title": "Dark/Light themes",
+            "description": "Add themes and selector",
+            "acceptance": [
+                "Add the dark and light themes to the website",
+                "The light theme will use hsl(350, 90%, 42%) as primary, #eeeeee as background and black for the text",
+                "The dark theme will use hsl(350,90%,49%) as primary, hsl(0,0%,3%) as background, white for the text",
+                "When text is selected the color will be inverted and the background of it will be the primary",
+                "The default theme will follow the system, but it can be toggled using a button located in the toolbar"
+            ],
+            "status": "pending"
         }
     ]
 }
