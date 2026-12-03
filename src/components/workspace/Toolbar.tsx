@@ -11,6 +11,7 @@ interface ToolbarProps {
   on_share: () => void;
   on_export: () => void;
   is_exporting: boolean;
+  on_retry_save: () => void;
   status_message: string | null;
 }
 
@@ -24,6 +25,7 @@ export function Toolbar({
   on_share,
   on_export,
   is_exporting,
+  on_retry_save,
   status_message,
 }: ToolbarProps) {
   const saved_label = saved_at
@@ -57,12 +59,24 @@ export function Toolbar({
           />
         </div>
 
-        <p
-          className={`caption-2 ${save_error ? 'text-red-700' : 'text-neutral-500'}`}
-          role={save_error ? 'alert' : 'status'}
-        >
-          {save_error ?? save_label}
-        </p>
+        {save_error ? (
+          <div className="flex items-center gap-2">
+            <p className="caption-2 text-red-700" role="alert">
+              {save_error}
+            </p>
+            <button
+              type="button"
+              className="button-base button-secondary"
+              onClick={on_retry_save}
+            >
+              Retry save
+            </button>
+          </div>
+        ) : (
+          <p className="caption-2 text-neutral-500" role="status">
+            {save_label}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className="button-base button-ghost" onClick={on_new_article}>

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { delete_asset, list_assets, save_asset } from '../../db/assets';
+import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
+import { create_asset_reference } from '../../services/markdown.service';
 import { useWorkspaceStore } from '../../store/workspace-store';
 import type { Asset } from '../../types/asset';
 import { AssetItem } from './AssetItem';
@@ -15,6 +17,7 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
   const remove_asset = useWorkspaceStore((state) => state.remove_asset);
   const [is_uploading, set_uploading] = useState(false);
   const [error, set_error] = useState<string | null>(null);
+  const [status_message, set_status_message] = useState<string | null>(null);
 
   async function refresh_assets() {
     set_assets(await list_assets());
@@ -22,6 +25,7 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
 
   async function handle_files(files: File[]) {
     set_error(null);
+    set_status_message(null);
     set_uploading(true);
 
     try {
@@ -37,8 +41,27 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
     }
   }
 
+  async function handle_copy(asset: Asset) {
+    set_error(null);
+    set_status_message(null);
+
+    const reference = create_asset_reference(asset.id);
+
+    try {
+      await write_clipboard_text(reference);
+      set_status_message(`Copied ${reference}`);
+    } catch (cause) {
+      set_error(
+        cause instanceof ClipboardError
+          ? cause.message
+          : 'The reference could not be copied. Try again.',
+      );
+    }
+  }
+
   async function handle_delete(asset_id: string) {
     set_error(null);
+    set_status_message(null);
 
     try {
       await delete_asset(asset_id);
@@ -63,6 +86,12 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
           </p>
         ) : null}
 
+        {status_message ? (
+          <p className="caption-2 text-neutral-600" role="status">
+            {status_message}
+          </p>
+        ) : null}
+
         {assets.length === 0 ? (
           <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
             <p className="title-4 text-neutral-900">No images yet</p>
@@ -77,6 +106,7 @@ export function AssetManager({ on_insert }: AssetManagerProps) {
                 key={asset.id}
                 asset={asset}
                 on_insert={on_insert}
+                on_copy={handle_copy}
                 on_delete={handle_delete}
               />
             ))}

@@ -1,4 +1,4 @@
-import { markdown } from '@codemirror/lang-markdown';
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { EditorView } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
@@ -61,7 +61,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
         doc: value,
         extensions: [
           basicSetup,
-          markdown(),
+          markdown({ base: markdownLanguage }),
           EditorView.lineWrapping,
           EDITOR_THEME,
           EditorView.updateListener.of((update) => {

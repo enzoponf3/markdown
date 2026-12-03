@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { get_asset } from '../db/assets';
+import { load_asset_object_url } from '../services/asset-url.service';
 
 export function useAssetUrl(asset_id: string | null): string | null {
   const [object_url, set_object_url] = useState<string | null>(null);
@@ -14,14 +14,15 @@ export function useAssetUrl(asset_id: string | null): string | null {
     let cancelled = false;
     let created_url: string | null = null;
 
-    get_asset(asset_id)
-      .then((asset) => {
+    load_asset_object_url(asset_id)
+      .then((url) => {
         if (cancelled) {
+          URL.revokeObjectURL(url);
           return;
         }
 
-        created_url = URL.createObjectURL(asset.blob);
-        set_object_url(created_url);
+        created_url = url;
+        set_object_url(url);
       })
       .catch(() => {
         if (!cancelled) {

@@ -2,29 +2,39 @@ import { useEffect, useState } from 'react';
 import { Workspace } from '../components/workspace/Workspace';
 import { create_article, list_articles } from '../db/articles';
 import { list_assets } from '../db/assets';
-import { read_shared_markdown } from '../services/url-sharing.service';
+import { read_shared_markdown_safely } from '../services/url-sharing.service';
 import { useWorkspaceStore } from '../store/workspace-store';
 import type { Article } from '../types/article';
 import type { Asset } from '../types/asset';
 import { SAMPLE_MARKDOWN } from './sample-markdown';
 
-let workspace_load: Promise<{ article: Article; assets: Asset[] }> | null = null;
+interface LoadedWorkspace {
+  article: Article;
+  assets: Asset[];
+  notice: string | null;
+}
+
+let workspace_load: Promise<LoadedWorkspace> | null = null;
+
+function clear_url_fragment() {
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${window.location.search}`,
+  );
+}
 
 function load_workspace() {
   workspace_load ??= (async () => {
-    const shared_content = read_shared_markdown(window.location.hash);
+    const shared = read_shared_markdown_safely(window.location.hash);
     let article: Article;
 
-    if (shared_content !== null) {
+    if (shared.content !== null) {
       article = await create_article({
         title: 'Shared article',
-        content: shared_content,
+        content: shared.content,
       });
-      window.history.replaceState(
-        null,
-        '',
-        `${window.location.pathname}${window.location.search}`,
-      );
+      clear_url_fragment();
     } else {
       const articles = await list_articles();
       article =
@@ -32,8 +42,12 @@ function load_workspace() {
         (await create_article({ title: 'First article', content: SAMPLE_MARKDOWN }));
     }
 
+    if (shared.error) {
+      clear_url_fragment();
+    }
+
     const assets = await list_assets();
-    return { article, assets };
+    return { article, assets, notice: shared.error };
   })();
 
   return workspace_load;
@@ -43,19 +57,21 @@ export function App() {
   const article_id = useWorkspaceStore((state) => state.article_id);
   const set_article = useWorkspaceStore((state) => state.set_article);
   const set_assets = useWorkspaceStore((state) => state.set_assets);
+  const [notice, set_notice] = useState<string | null>(null);
   const [error, set_error] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     load_workspace()
-      .then(({ article, assets }) => {
+      .then(({ article, assets, notice: load_notice }) => {
         if (cancelled) {
           return;
         }
 
         set_article(article);
         set_assets(assets);
+        set_notice(load_notice);
       })
       .catch((cause: unknown) => {
         if (cancelled) {
@@ -80,7 +96,7 @@ export function App() {
     return <LoadingScreen />;
   }
 
-  return <Workspace />;
+  return <Workspace initial_notice={notice} />;
 }
 
 function LoadingScreen() {

@@ -77,3 +77,20 @@ export function read_shared_markdown(hash: string): string | null {
 
   return decode_markdown(encoded);
 }
+
+export interface SharedMarkdownResult {
+  content: string | null;
+  error: string | null;
+}
+
+export function read_shared_markdown_safely(hash: string): SharedMarkdownResult {
+  try {
+    return { content: read_shared_markdown(hash), error: null };
+  } catch (cause) {
+    return {
+      content: null,
+      error:
+        cause instanceof Error ? cause.message : 'The shared link could not be read.',
+    };
+  }
+}

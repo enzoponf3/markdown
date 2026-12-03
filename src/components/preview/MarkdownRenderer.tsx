@@ -19,8 +19,17 @@ function MarkdownImage(props: ComponentProps<'img'> & { node?: unknown }) {
   const { node, src, alt, ...image_props } = props;
   void node;
 
-  const asset_id = typeof src === 'string' ? parse_asset_reference(src) : null;
+  const asset_src = typeof src === 'string' && src.startsWith('asset:') ? src : null;
+  const asset_id = asset_src ? parse_asset_reference(asset_src) : null;
   const object_url = useAssetUrl(asset_id);
+
+  if (asset_src && !asset_id) {
+    return (
+      <span className="asset-missing">
+        Image unavailable: {alt || asset_src}
+      </span>
+    );
+  }
 
   if (asset_id) {
     if (!object_url) {

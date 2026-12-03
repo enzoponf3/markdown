@@ -1,8 +1,13 @@
 import { useRef, useState } from 'react';
 import { create_article } from '../../db/articles';
 import { useAutosave } from '../../hooks/useAutosave';
+import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
 import { create_asset_markdown } from '../../services/markdown.service';
-import { export_element_to_pdf, to_pdf_filename } from '../../services/pdf-export.service';
+import {
+  export_element_to_pdf,
+  PdfExportError,
+  to_pdf_filename,
+} from '../../services/pdf-export.service';
 import {
   build_share_url,
   is_share_url_too_long,
@@ -14,7 +19,7 @@ import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEdi
 import { DocumentPreview } from '../preview/DocumentPreview';
 import { Toolbar } from './Toolbar';
 
-export function Workspace() {
+export function Workspace({ initial_notice = null }: { initial_notice?: string | null }) {
   const article_id = useWorkspaceStore((state) => state.article_id);
   const title = useWorkspaceStore((state) => state.title);
   const content = useWorkspaceStore((state) => state.content);
@@ -24,12 +29,12 @@ export function Workspace() {
   const set_article = useWorkspaceStore((state) => state.set_article);
   const set_title = useWorkspaceStore((state) => state.set_title);
   const set_content = useWorkspaceStore((state) => state.set_content);
-  const [status_message, set_status_message] = useState<string | null>(null);
+  const [status_message, set_status_message] = useState<string | null>(initial_notice);
   const [is_exporting, set_exporting] = useState(false);
   const preview_ref = useRef<HTMLElement>(null);
   const editor_ref = useRef<MarkdownEditorHandle>(null);
 
-  useAutosave(article_id, title, content);
+  const retry_save = useAutosave(article_id, title, content);
 
   const word_count = content.trim() ? content.trim().split(/\s+/).length : 0;
 
@@ -56,11 +61,13 @@ export function Workspace() {
         return;
       }
 
-      await navigator.clipboard.writeText(url);
+      await write_clipboard_text(url);
       set_status_message('Share link copied to the clipboard.');
-    } catch {
+    } catch (cause) {
       set_status_message(
-        'The share link could not be copied. Check clipboard permissions and try again.',
+        cause instanceof ClipboardError
+          ? cause.message
+          : 'The share link could not be copied. Try again.',
       );
     }
   }
@@ -74,9 +81,18 @@ export function Workspace() {
     set_exporting(true);
 
     try {
-      await export_element_to_pdf(preview_ref.current, to_pdf_filename(title));
-    } catch {
-      set_status_message('The PDF could not be generated. Try again.');
+      const result = await export_element_to_pdf(
+        preview_ref.current,
+        to_pdf_filename(title),
+      );
+      const page_label = result.pageCount === 1 ? 'page' : 'pages';
+      set_status_message(`PDF exported with ${result.pageCount} ${page_label}.`);
+    } catch (cause) {
+      set_status_message(
+        cause instanceof PdfExportError
+          ? cause.message
+          : 'The PDF could not be generated. Try again.',
+      );
     } finally {
       set_exporting(false);
     }
@@ -98,6 +114,7 @@ export function Workspace() {
         on_share={handle_share}
         on_export={handle_export}
         is_exporting={is_exporting}
+        on_retry_save={retry_save}
         status_message={status_message}
       />
 

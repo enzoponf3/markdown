@@ -7,6 +7,7 @@ import {
   encode_markdown,
   is_share_url_too_long,
   read_shared_markdown,
+  read_shared_markdown_safely,
 } from '../src/services/url-sharing.service';
 
 describe('url sharing service', () => {
@@ -29,6 +30,25 @@ describe('url sharing service', () => {
     expect(read_shared_markdown(new URL(url).hash)).toBe('# Hello');
   });
 
+  it('replaces an existing fragment when building a share url', () => {
+    const url = build_share_url('New content', 'https://example.com/editor#content=old');
+
+    expect(url).not.toContain('old');
+    expect(read_shared_markdown(new URL(url).hash)).toBe('New content');
+  });
+
+  it('reads the content parameter alongside other fragment parameters', () => {
+    const encoded = encode_markdown('# Title');
+
+    expect(read_shared_markdown(`#content=${encoded}&ref=abc`)).toBe('# Title');
+  });
+
+  it('reads percent-encoded fragments', () => {
+    const encoded = encode_markdown('Café');
+
+    expect(read_shared_markdown(`#content=${encodeURIComponent(encoded)}`)).toBe('Café');
+  });
+
   it('returns null when the hash has no content', () => {
     expect(read_shared_markdown('')).toBeNull();
     expect(read_shared_markdown('#other=1')).toBeNull();
@@ -43,8 +63,30 @@ describe('url sharing service', () => {
     expect(() => decode_markdown('_w')).toThrow(SharedContentError);
   });
 
+  it('reports invalid shared links without throwing', () => {
+    const result = read_shared_markdown_safely('#content=_w');
+
+    expect(result.content).toBeNull();
+    expect(result.error).toBe('The shared link does not contain valid Markdown.');
+  });
+
+  it('passes valid, empty and missing shared links through safely', () => {
+    const encoded = encode_markdown('# Hi');
+
+    expect(read_shared_markdown_safely(`#content=${encoded}`)).toEqual({
+      content: '# Hi',
+      error: null,
+    });
+    expect(read_shared_markdown_safely('#content=')).toEqual({
+      content: '',
+      error: null,
+    });
+    expect(read_shared_markdown_safely('')).toEqual({ content: null, error: null });
+  });
+
   it('flags urls above the supported size', () => {
     expect(is_share_url_too_long('https://example.com/#content=short')).toBe(false);
+    expect(is_share_url_too_long('x'.repeat(MAX_SHARE_URL_LENGTH))).toBe(false);
     expect(is_share_url_too_long('x'.repeat(MAX_SHARE_URL_LENGTH + 1))).toBe(true);
   });
 });
