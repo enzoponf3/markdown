@@ -34,10 +34,6 @@ export function next_theme(theme: Theme): Theme {
   return theme === 'dark' ? 'light' : 'dark';
 }
 
-export function theme_toggle_label(theme: Theme): string {
-  return theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-}
-
 export function read_stored_theme(storage: ThemeStorage): Theme | null {
   try {
     const value = storage.getItem(THEME_STORAGE_KEY);

@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { defaultSchema } from 'hast-util-sanitize';
 import type { Schema } from 'hast-util-sanitize';
 import { useAssetUrl } from '../../hooks/useAssetUrl';
+import { useLanguage } from '../../hooks/useLanguage';
 import { parse_asset_reference } from '../../services/markdown.service';
 
 const SANITIZE_SCHEMA: Schema = {
@@ -17,6 +18,7 @@ const SANITIZE_SCHEMA: Schema = {
 
 function MarkdownImage(props: ComponentProps<'img'> & { node?: unknown }) {
   const { node, src, alt, ...image_props } = props;
+  const { t } = useLanguage();
   void node;
 
   const asset_src = typeof src === 'string' && src.startsWith('asset:') ? src : null;
@@ -26,7 +28,7 @@ function MarkdownImage(props: ComponentProps<'img'> & { node?: unknown }) {
   if (asset_src && !asset_id) {
     return (
       <span className="asset-missing">
-        Image unavailable: {alt || asset_src}
+        {t('preview.imageUnavailable', { name: alt || asset_src })}
       </span>
     );
   }
@@ -35,7 +37,7 @@ function MarkdownImage(props: ComponentProps<'img'> & { node?: unknown }) {
     if (!object_url) {
       return (
         <span className="asset-missing">
-          Image unavailable: {alt || asset_id}
+          {t('preview.imageUnavailable', { name: alt || asset_id })}
         </span>
       );
     }

@@ -1,44 +1,49 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 import { HELP_SECTIONS, type HelpPreviewKind } from './help-entries';
 
 function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
+  const { t } = useLanguage();
+
   switch (kind) {
     case 'heading-1':
       return (
         <span className="block text-2xl font-semibold tracking-tight text-ink">
-          Heading 1
+          {t('help.preview.heading1')}
         </span>
       );
     case 'heading-2':
       return (
         <span className="block text-xl font-semibold tracking-tight text-ink">
-          Heading 2
+          {t('help.preview.heading2')}
         </span>
       );
     case 'bold':
-      return <strong className="font-semibold">Bold text</strong>;
+      return <strong className="font-semibold">{t('help.preview.bold')}</strong>;
     case 'italic':
-      return <em className="italic">Italic text</em>;
+      return <em className="italic">{t('help.preview.italic')}</em>;
     case 'inline-code':
       return (
         <code className="rounded bg-surface-muted px-1 py-0.5 font-mono text-sm text-ink">
-          inline code
+          {t('help.preview.inlineCode')}
         </code>
       );
     case 'link':
-      return <span className="underline underline-offset-2">Link text</span>;
+      return (
+        <span className="underline underline-offset-2">{t('help.preview.link')}</span>
+      );
     case 'bullet-list':
       return (
         <ul className="list-disc pl-5">
-          <li>Bullet item</li>
-          <li>Another item</li>
+          <li>{t('help.preview.bulletItem')}</li>
+          <li>{t('help.preview.anotherItem')}</li>
         </ul>
       );
     case 'numbered-list':
       return (
         <ol className="list-decimal pl-5">
-          <li>First item</li>
-          <li>Second item</li>
+          <li>{t('help.preview.firstItem')}</li>
+          <li>{t('help.preview.secondItem')}</li>
         </ol>
       );
     case 'task-list':
@@ -46,20 +51,20 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
         <ul className="flex flex-col gap-1">
           <li className="flex items-center gap-2">
             <span className="inline-grid size-4 place-items-center rounded border border-line-strong" />
-            Todo
+            {t('help.preview.todo')}
           </li>
           <li className="flex items-center gap-2">
             <span className="inline-grid size-4 place-items-center rounded border border-primary bg-primary text-[10px] leading-none text-on-primary">
               ✓
             </span>
-            Done
+            {t('help.preview.done')}
           </li>
         </ul>
       );
     case 'blockquote':
       return (
         <blockquote className="border-l-4 border-line-strong pl-3 text-ink-muted">
-          Quoted paragraph
+          {t('help.preview.quoted')}
         </blockquote>
       );
     case 'separator':
@@ -90,13 +95,14 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
     case 'image':
       return (
         <span className="inline-flex h-16 w-24 items-center justify-center rounded-lg border border-dashed border-line-strong bg-surface-muted text-xs text-ink-subtle">
-          Image
+          {t('help.preview.image')}
         </span>
       );
   }
 }
 
 export function HelpButton() {
+  const { t } = useLanguage();
   const dialog_ref = useRef<HTMLDialogElement>(null);
 
   function open_help() {
@@ -165,7 +171,7 @@ export function HelpButton() {
         <span aria-hidden="true" className="text-xl font-semibold">
           ?
         </span>
-        <span className="sr-only">Open Markdown help</span>
+        <span className="sr-only">{t('help.open')}</span>
       </button>
 
       <dialog
@@ -178,11 +184,10 @@ export function HelpButton() {
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
             <div>
               <h1 id="markdown-help-title" className="title-2 text-ink">
-                Markdown help
+                {t('help.title')}
               </h1>
               <p className="body-6 mt-1 text-ink-muted">
-                These characters shape the preview. The left side shows the notation; the
-                right side shows how it looks.
+                {t('help.description')}
               </p>
             </div>
             <form method="dialog">
@@ -190,7 +195,7 @@ export function HelpButton() {
                 <span aria-hidden="true" className="text-xl leading-none">
                   ×
                 </span>
-                <span className="sr-only">Close Markdown help</span>
+                <span className="sr-only">{t('help.close')}</span>
               </button>
             </form>
           </header>
@@ -198,8 +203,8 @@ export function HelpButton() {
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
             <div className="flex flex-col gap-6">
               {HELP_SECTIONS.map((section) => (
-                <section key={section.title}>
-                  <h2 className="title-3 text-ink">{section.title}</h2>
+                <section key={section.title_key}>
+                  <h2 className="title-3 text-ink">{t(section.title_key)}</h2>
                   <ul className="mt-3 flex flex-col gap-2">
                     {section.entries.map((entry) => (
                       <li
@@ -208,7 +213,7 @@ export function HelpButton() {
                       >
                         <div>
                           <p className="caption-4 uppercase tracking-widest text-ink-subtle">
-                            {entry.label}
+                            {t(entry.label_key)}
                           </p>
                           <pre className="mt-1 overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-ink">
                             {entry.notation}
@@ -228,7 +233,7 @@ export function HelpButton() {
           <footer className="flex justify-end border-t border-line px-6 py-3">
             <form method="dialog">
               <button type="submit" className="button-base button-primary">
-                Got it
+                {t('help.gotIt')}
               </button>
             </form>
           </footer>

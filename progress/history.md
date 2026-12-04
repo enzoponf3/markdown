@@ -206,3 +206,65 @@
   accent follows the dark theme primary instead of the base white cursor.
 - Added a regression test for the editor selection/caret rules; `npm test`
   passes 116 tests and `npm run build` passes.
+
+### Follow-up: selected line stayed grey
+
+- Reproduced the bug in headless Chrome: the opaque `.cm-activeLine` background
+  (`var(--surface-muted)`) was painted over the selection layer, so the line
+  holding the selection head stayed grey instead of using the primary color.
+- Replaced it with a translucent `color-mix(in srgb, var(--ink) 6%, transparent)`
+  tint, so the primary selection shows through while the active line keeps its
+  subtle highlight.
+- Added a regression assertion in `tests/test_theme.ts`; `npm test` passes 118
+  tests, `npm run build` passes and `./init.sh` finishes with exit code 0.
+
+## 2026-12-04 - Feature 12: translation
+
+- Added `src/services/i18n.service.ts` with typed English and Spanish
+  dictionaries, system-locale detection (`es*` → Spanish, otherwise English),
+  `markdown-language` persistence with storage guards, `{name}` interpolation
+  and a shared language store.
+- Added `useLanguage` backed by `useSyncExternalStore`, so any component can
+  read `language`, call `t(key, values)` and switch the language without a
+  provider. Switching updates `document.documentElement.lang`, the document
+  title, `localStorage` and every subscribed component.
+- Added `LanguageSelector` (globe icon plus native select) as the last item in
+  the toolbar. It lists English and Español and keeps the choice after reloads.
+- Added an inline boot script in `index.html` so the stored or system language
+  is reflected on `<html lang>` before the first paint, matching the theme boot.
+- Replaced the user-facing strings in the toolbar, editor header, slash menu,
+  slash settings, asset panel and uploader, preview, help modal, export and
+  share buttons, loading/error screens, status messages and accessibility
+  labels. Slash and help catalogs now reference translation keys; Markdown
+  notation examples and the sample article stay in English.
+- Added `tests/test_i18n.ts` covering language resolution, persistence and
+  storage failures, dictionary completeness, interpolation, the store, the
+  selector, Spanish toolbar rendering, slash filtering in Spanish and the boot
+  script. `tests/setup.ts` pins the test UI to English so assertions do not
+  depend on the host locale.
+- Verified in headless Chrome with `--lang=es-AR`: the app opened in Spanish
+  (`es-419` system locale), switching to English and back updated every label
+  and persisted, the selector stayed last in the toolbar and the layout had no
+  horizontal overflow.
+- `npm test` passes 134 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-04 - Feature 12 follow-up: selector styling and slash menu scroll
+
+- Replaced the native language `<select>` with a toolbar button
+  (`button-base button-ghost`) plus a styled listbox menu using the same
+  surface, border, shadow and primary highlight as the slash menu.
+- Added selected/active states, a check mark, a rotating chevron, arrow/Home/End
+  navigation, Escape and outside-click dismissal, and focus restoration to the
+  trigger. The menu stays hidden but rendered so the active option can be
+  selected and tested consistently.
+- Kept the slash command list scrolled to the active option: a
+  `scroll_delta_to_reveal` helper adjusts the list's `scrollTop` from the option
+  and viewport rectangles whenever the active index changes.
+- Added `tests/test_slash_menu_scroll.ts` for the geometry helper and its wiring,
+  and updated the language selector test for the custom listbox.
+- Verified in headless Chrome: arrow/Enter selected Spanish, switching back to
+  English worked, and slash navigation scrolled the list from 0 to 202 while the
+  active option remained visible through a full wrap.
+- `npm test` passes 138 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.

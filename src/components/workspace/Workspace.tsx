@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
 import { create_article } from '../../db/articles';
 import { useAutosave } from '../../hooks/useAutosave';
+import { useLanguage } from '../../hooks/useLanguage';
 import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
 import { create_asset_markdown } from '../../services/markdown.service';
 import { DEFAULT_SLASH_TRIGGER } from '../../services/slash-command.service';
 import {
   export_element_to_pdf,
-  PdfExportError,
   to_pdf_filename,
 } from '../../services/pdf-export.service';
 import {
@@ -23,6 +23,7 @@ import { DocumentPreview } from '../preview/DocumentPreview';
 import { Toolbar } from './Toolbar';
 
 export function Workspace({ initial_notice = null }: { initial_notice?: string | null }) {
+  const { t } = useLanguage();
   const article_id = useWorkspaceStore((state) => state.article_id);
   const title = useWorkspaceStore((state) => state.title);
   const content = useWorkspaceStore((state) => state.content);
@@ -32,7 +33,9 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   const set_article = useWorkspaceStore((state) => state.set_article);
   const set_title = useWorkspaceStore((state) => state.set_title);
   const set_content = useWorkspaceStore((state) => state.set_content);
-  const [status_message, set_status_message] = useState<string | null>(initial_notice);
+  const [status_message, set_status_message] = useState<string | null>(
+    initial_notice ? t('errors.sharedLink') : null,
+  );
   const [is_exporting, set_exporting] = useState(false);
   const [slash_trigger, set_slash_trigger] = useState(DEFAULT_SLASH_TRIGGER);
   const [is_assets_collapsed, set_assets_collapsed] = useState(false);
@@ -42,16 +45,20 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   const retry_save = useAutosave(article_id, title, content);
 
   const word_count = content.trim() ? content.trim().split(/\s+/).length : 0;
+  const word_count_label = t(
+    word_count === 1 ? 'editor.wordCountOne' : 'editor.wordCountOther',
+    { count: word_count },
+  );
 
   async function handle_new_article() {
     set_status_message(null);
 
     try {
-      const article = await create_article();
+      const article = await create_article({ title: t('toolbar.untitledArticle') });
       set_article(article);
-      set_status_message('New article created.');
+      set_status_message(t('status.newArticleCreated'));
     } catch {
-      set_status_message('A new article could not be created.');
+      set_status_message(t('status.newArticleFailed'));
     }
   }
 
@@ -62,17 +69,17 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
       const url = build_share_url(content);
 
       if (is_share_url_too_long(url)) {
-        set_status_message('This article is too long for a share link. Export a PDF instead.');
+        set_status_message(t('status.shareTooLong'));
         return;
       }
 
       await write_clipboard_text(url);
-      set_status_message('Share link copied to the clipboard.');
+      set_status_message(t('status.shareCopied'));
     } catch (cause) {
       set_status_message(
         cause instanceof ClipboardError
-          ? cause.message
-          : 'The share link could not be copied. Try again.',
+          ? t('errors.clipboard')
+          : t('status.shareFailed'),
       );
     }
   }
@@ -90,14 +97,10 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         preview_ref.current,
         to_pdf_filename(title),
       );
-      const page_label = result.pageCount === 1 ? 'page' : 'pages';
-      set_status_message(`PDF exported with ${result.pageCount} ${page_label}.`);
-    } catch (cause) {
-      set_status_message(
-        cause instanceof PdfExportError
-          ? cause.message
-          : 'The PDF could not be generated. Try again.',
-      );
+      const page_label = result.pageCount === 1 ? 'status.pdfExportedOne' : 'status.pdfExportedOther';
+      set_status_message(t(page_label, { count: result.pageCount }));
+    } catch {
+      set_status_message(t('status.pdfFailed'));
     } finally {
       set_exporting(false);
     }
@@ -144,9 +147,9 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
 
         <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:h-[calc(100dvh-7.5rem)]">
           <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-            <h2 className="title-3 text-ink">Editor</h2>
+            <h2 className="title-3 text-ink">{t('editor.title')}</h2>
             <div className="flex items-center gap-3">
-              <span className="caption-4 text-ink-subtle">{word_count} words</span>
+              <span className="caption-4 text-ink-subtle">{word_count_label}</span>
               <SlashTriggerButton
                 trigger={slash_trigger}
                 on_trigger_change={set_slash_trigger}

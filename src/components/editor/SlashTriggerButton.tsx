@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 import {
   DEFAULT_SLASH_TRIGGER,
   normalize_slash_trigger,
-  SlashCommandError,
 } from '../../services/slash-command.service';
 
 interface SlashTriggerButtonProps {
@@ -14,6 +14,7 @@ export function SlashTriggerButton({
   trigger,
   on_trigger_change,
 }: SlashTriggerButtonProps) {
+  const { t } = useLanguage();
   const [is_open, set_open] = useState(false);
   const [draft, set_draft] = useState(trigger);
   const [error, set_error] = useState<string | null>(null);
@@ -36,12 +37,8 @@ export function SlashTriggerButton({
       const next_trigger = normalize_slash_trigger(draft);
       on_trigger_change(next_trigger);
       close_settings();
-    } catch (cause) {
-      set_error(
-        cause instanceof SlashCommandError
-          ? cause.message
-          : 'The trigger could not be saved.',
-      );
+    } catch {
+      set_error(t('errors.triggerSave'));
     }
   }
 
@@ -60,7 +57,7 @@ export function SlashTriggerButton({
         aria-expanded={is_open}
         onClick={() => (is_open ? close_settings() : open_settings())}
       >
-        Slash key
+        {t('editor.slashKey')}
         <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-muted">
           {trigger}
         </span>
@@ -69,12 +66,12 @@ export function SlashTriggerButton({
       {is_open ? (
         <div
           role="dialog"
-          aria-label="Slash trigger settings"
+          aria-label={t('editor.slashSettings')}
           className="absolute right-0 top-full z-20 mt-2 w-64 rounded-xl border border-line bg-surface p-3 shadow-xl"
         >
           <form className="flex flex-col gap-3" onSubmit={handle_submit}>
             <label className="title-4 text-ink" htmlFor="slash-trigger-input">
-              Trigger key
+              {t('editor.triggerKey')}
             </label>
             <input
               id="slash-trigger-input"
@@ -84,7 +81,7 @@ export function SlashTriggerButton({
               className="w-full rounded-lg border border-line-strong bg-surface px-3 py-2 font-mono text-sm text-ink focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
             <p className="text-xs text-ink-subtle">
-              Use a single character. Type it at the start of a line to open the menu.
+              {t('editor.triggerHelp')}
             </p>
 
             {error ? (
@@ -95,10 +92,10 @@ export function SlashTriggerButton({
 
             <div className="flex items-center justify-end gap-2">
               <button type="button" className="button-base button-ghost" onClick={handle_reset}>
-                Reset
+                {t('common.reset')}
               </button>
               <button type="submit" className="button-base button-secondary">
-                Save
+                {t('common.save')}
               </button>
             </div>
           </form>

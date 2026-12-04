@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 import { delete_asset, list_assets, save_asset } from '../../db/assets';
+import { AssetValidationError } from '../../services/asset.service';
 import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
 import { create_asset_reference } from '../../services/markdown.service';
 import { useWorkspaceStore } from '../../store/workspace-store';
@@ -18,6 +20,7 @@ export function AssetManager({
   is_collapsed,
   on_toggle_collapsed,
 }: AssetManagerProps) {
+  const { t } = useLanguage();
   const assets = useWorkspaceStore((state) => state.assets);
   const set_assets = useWorkspaceStore((state) => state.set_assets);
   const remove_asset = useWorkspaceStore((state) => state.remove_asset);
@@ -41,7 +44,15 @@ export function AssetManager({
 
       await refresh_assets();
     } catch (cause) {
-      set_error(cause instanceof Error ? cause.message : 'The image could not be uploaded.');
+      if (cause instanceof AssetValidationError) {
+        set_error(
+          cause.code === 'too_large'
+            ? t('errors.assetTooLarge')
+            : t('errors.assetInvalidType'),
+        );
+      } else {
+        set_error(t('errors.assetUpload'));
+      }
     } finally {
       set_uploading(false);
     }
@@ -55,12 +66,12 @@ export function AssetManager({
 
     try {
       await write_clipboard_text(reference);
-      set_status_message(`Copied ${reference}`);
+      set_status_message(t('assets.copied', { reference }));
     } catch (cause) {
       set_error(
         cause instanceof ClipboardError
-          ? cause.message
-          : 'The reference could not be copied. Try again.',
+          ? t('errors.clipboard')
+          : t('errors.copyReference'),
       );
     }
   }
@@ -72,8 +83,8 @@ export function AssetManager({
     try {
       await delete_asset(asset_id);
       remove_asset(asset_id);
-    } catch (cause) {
-      set_error(cause instanceof Error ? cause.message : 'The image could not be deleted.');
+    } catch {
+      set_error(t('errors.assetDelete'));
     }
   }
 
@@ -86,7 +97,7 @@ export function AssetManager({
         <button
           type="button"
           className="button-base button-ghost size-8 p-0"
-          aria-label="Expand images panel"
+          aria-label={t('assets.expandPanel')}
           aria-expanded={false}
           aria-controls="assets-panel"
           onClick={on_toggle_collapsed}
@@ -96,7 +107,7 @@ export function AssetManager({
           </span>
         </button>
         <span className="caption-4 uppercase tracking-widest text-ink-subtle lg:[writing-mode:vertical-rl]">
-          Images
+          {t('assets.images')}
         </span>
       </aside>
     );
@@ -108,13 +119,13 @@ export function AssetManager({
       className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface"
     >
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
-        <h2 className="title-3 text-ink">Assets</h2>
+        <h2 className="title-3 text-ink">{t('assets.title')}</h2>
         <div className="flex items-center gap-2">
           <span className="caption-4 text-ink-subtle">{assets.length}</span>
           <button
             type="button"
             className="button-base button-ghost size-8 p-0"
-            aria-label="Collapse images panel"
+            aria-label={t('assets.collapsePanel')}
             aria-expanded={true}
             aria-controls="assets-panel"
             onClick={on_toggle_collapsed}
@@ -142,9 +153,9 @@ export function AssetManager({
 
         {assets.length === 0 ? (
           <div className="rounded-xl border border-line bg-surface-muted p-4">
-            <p className="title-4 text-ink">No images yet</p>
+            <p className="title-4 text-ink">{t('assets.emptyTitle')}</p>
             <p className="body-6 mt-1 text-ink-muted">
-              Drop an image to build a reference you can insert into the article.
+              {t('assets.emptyDescription')}
             </p>
           </div>
         ) : (

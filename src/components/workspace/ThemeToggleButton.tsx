@@ -1,5 +1,5 @@
+import { useLanguage } from '../../hooks/useLanguage';
 import { useTheme } from '../../hooks/useTheme';
-import { theme_toggle_label } from '../../services/theme.service';
 
 function MoonIcon() {
   return (
@@ -38,7 +38,8 @@ function SunIcon() {
 
 export function ThemeToggleButton() {
   const { theme, toggle_theme } = useTheme();
-  const label = theme_toggle_label(theme);
+  const { t } = useLanguage();
+  const label = t(theme === 'dark' ? 'toolbar.switchToLight' : 'toolbar.switchToDark');
 
   return (
     <button

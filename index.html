@@ -8,6 +8,23 @@
       (function () {
         var root = document.documentElement;
         var theme = 'light';
+        var language = 'en';
+
+        try {
+          var stored_language = localStorage.getItem('markdown-language');
+          var locale = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          var prefers_spanish = /^es\b/i.test(locale);
+
+          if (stored_language === 'en' || stored_language === 'es') {
+            language = stored_language;
+          } else if (prefers_spanish) {
+            language = 'es';
+          }
+        } catch (error) {
+          language = 'en';
+        }
+
+        root.lang = language;
 
         try {
           var stored = localStorage.getItem('markdown-theme');

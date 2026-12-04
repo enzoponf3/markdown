@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 import type { SlashCommandDefinition } from '../../services/slash-command.service';
+import { scroll_delta_to_reveal } from './slash-menu-scroll';
 
 interface SlashCommandMenuProps {
   commands: readonly SlashCommandDefinition[];
@@ -17,27 +20,58 @@ export function SlashCommandMenu({
   on_select,
   on_active_change,
 }: SlashCommandMenuProps) {
+  const { t } = useLanguage();
+  const list_ref = useRef<HTMLUListElement>(null);
+  const option_refs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    const list = list_ref.current;
+    const option = option_refs.current[active_index];
+
+    if (!list || !option) {
+      return;
+    }
+
+    const list_rect = list.getBoundingClientRect();
+    const option_rect = option.getBoundingClientRect();
+    const delta = scroll_delta_to_reveal(
+      list_rect.top,
+      list_rect.bottom,
+      option_rect.top,
+      option_rect.bottom,
+    );
+
+    if (delta !== 0) {
+      list.scrollTop += delta;
+    }
+  }, [active_index, commands]);
+
   return (
     <div
       role="listbox"
-      aria-label="Slash commands"
+      aria-label={t('editor.slashCommands')}
       className="fixed z-30 w-72 overflow-hidden rounded-xl border border-line bg-surface shadow-xl"
       style={{ left: position.left, top: position.top }}
     >
       <div className="flex items-center justify-between border-b border-line px-3 py-2">
-        <span className="caption-4 uppercase tracking-widest text-ink-subtle">Insert</span>
+        <span className="caption-4 uppercase tracking-widest text-ink-subtle">
+          {t('editor.insert')}
+        </span>
         <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-muted">
           {trigger}
         </span>
       </div>
 
       {commands.length === 0 ? (
-        <p className="px-3 py-4 text-sm text-ink-subtle">No blocks match this query.</p>
+        <p className="px-3 py-4 text-sm text-ink-subtle">{t('editor.noBlocks')}</p>
       ) : (
-        <ul className="max-h-72 overflow-y-auto p-1">
+        <ul ref={list_ref} className="max-h-72 overflow-y-auto p-1">
           {commands.map((command, index) => (
             <li key={command.id}>
               <button
+                ref={(element) => {
+                  option_refs.current[index] = element;
+                }}
                 type="button"
                 role="option"
                 aria-selected={index === active_index}
@@ -48,13 +82,13 @@ export function SlashCommandMenu({
                   index === active_index ? 'bg-primary text-on-primary' : 'text-ink hover:bg-surface-muted'
                 }`}
               >
-                <span className="text-sm font-semibold">{command.label}</span>
+                <span className="text-sm font-semibold">{t(command.label_key)}</span>
                 <span
                   className={`text-xs ${
                     index === active_index ? 'text-on-primary/70' : 'text-ink-subtle'
                   }`}
                 >
-                  {command.description}
+                  {t(command.description_key)}
                 </span>
               </button>
             </li>
@@ -63,7 +97,7 @@ export function SlashCommandMenu({
       )}
 
       <p className="border-t border-line px-3 py-2 text-xs text-ink-subtle">
-        Arrow keys navigate · Enter inserts · Esc closes
+        {t('editor.slashHint')}
       </p>
     </div>
   );

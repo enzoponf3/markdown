@@ -1,5 +1,7 @@
+import { useLanguage } from '../../hooks/useLanguage';
 import { ExportPDFButton } from '../export/ExportPDFButton';
 import { ShareLinkButton } from '../export/ShareLinkButton';
+import { LanguageSelector } from './LanguageSelector';
 import { ThemeToggleButton } from './ThemeToggleButton';
 
 interface ToolbarProps {
@@ -29,10 +31,16 @@ export function Toolbar({
   on_retry_save,
   status_message,
 }: ToolbarProps) {
+  const { language, t } = useLanguage();
   const saved_label = saved_at
-    ? `Saved at ${saved_at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-    : 'Ready';
-  const save_label = is_saving ? 'Saving' : saved_label;
+    ? t('toolbar.savedAt', {
+        time: saved_at.toLocaleTimeString(language, {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      })
+    : t('toolbar.ready');
+  const save_label = is_saving ? t('toolbar.saving') : saved_label;
 
   return (
     <header className="border-b border-line bg-surface">
@@ -49,14 +57,14 @@ export function Toolbar({
 
         <div className="order-3 w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
           <label className="sr-only" htmlFor="article-title">
-            Article title
+            {t('toolbar.articleTitle')}
           </label>
           <input
             id="article-title"
             value={title}
             onChange={(event) => on_title_change(event.target.value)}
             className="w-full rounded-lg border border-transparent bg-transparent px-2 py-2 text-lg font-medium text-ink transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-surface-muted focus-visible:border-line-strong focus-visible:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            placeholder="Untitled article"
+            placeholder={t('toolbar.untitledArticle')}
           />
         </div>
 
@@ -70,7 +78,7 @@ export function Toolbar({
               className="button-base button-secondary"
               onClick={on_retry_save}
             >
-              Retry save
+              {t('toolbar.retrySave')}
             </button>
           </div>
         ) : (
@@ -82,10 +90,11 @@ export function Toolbar({
         <div className="flex flex-wrap items-center gap-2">
           <ThemeToggleButton />
           <button type="button" className="button-base button-ghost" onClick={on_new_article}>
-            New article
+            {t('toolbar.newArticle')}
           </button>
           <ShareLinkButton on_share={on_share} />
           <ExportPDFButton on_export={on_export} is_exporting={is_exporting} />
+          <LanguageSelector />
         </div>
       </div>
 

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Workspace } from '../components/workspace/Workspace';
 import { create_article, list_articles } from '../db/articles';
 import { list_assets } from '../db/assets';
+import { useLanguage } from '../hooks/useLanguage';
+import { get_language, translate } from '../services/i18n.service';
 import { read_shared_markdown_safely } from '../services/url-sharing.service';
 import { useWorkspaceStore } from '../store/workspace-store';
 import type { Article } from '../types/article';
@@ -26,12 +28,13 @@ function clear_url_fragment() {
 
 function load_workspace() {
   workspace_load ??= (async () => {
+    const language = get_language();
     const shared = read_shared_markdown_safely(window.location.hash);
     let article: Article;
 
     if (shared.content !== null) {
       article = await create_article({
-        title: 'Shared article',
+        title: translate(language, 'app.sharedArticleTitle'),
         content: shared.content,
       });
       clear_url_fragment();
@@ -39,7 +42,10 @@ function load_workspace() {
       const articles = await list_articles();
       article =
         articles[0] ??
-        (await create_article({ title: 'First article', content: SAMPLE_MARKDOWN }));
+        (await create_article({
+          title: translate(language, 'app.firstArticleTitle'),
+          content: SAMPLE_MARKDOWN,
+        }));
     }
 
     if (shared.error) {
@@ -54,6 +60,7 @@ function load_workspace() {
 }
 
 export function App() {
+  const { t } = useLanguage();
   const article_id = useWorkspaceStore((state) => state.article_id);
   const set_article = useWorkspaceStore((state) => state.set_article);
   const set_assets = useWorkspaceStore((state) => state.set_assets);
@@ -79,7 +86,9 @@ export function App() {
         }
 
         set_error(
-          cause instanceof Error ? cause.message : 'The workspace could not be loaded.',
+          cause instanceof Error
+            ? cause.message
+            : t('errors.workspaceLoad'),
         );
       });
 
@@ -100,11 +109,13 @@ export function App() {
 }
 
 function LoadingScreen() {
+  const { t } = useLanguage();
+
   return (
     <main
       className="min-h-dvh bg-canvas p-4"
       aria-busy="true"
-      aria-label="Loading workspace"
+      aria-label={t('app.loadingWorkspace')}
     >
       <div className="mx-auto grid max-w-[1600px] gap-4 lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]">
         {['assets', 'editor', 'preview'].map((panel) => (
@@ -119,18 +130,22 @@ function LoadingScreen() {
 }
 
 function ErrorScreen({ message }: { message: string }) {
+  const { t } = useLanguage();
+
   return (
     <main className="grid min-h-dvh place-items-center bg-canvas px-4">
       <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-8">
-        <p className="caption-4 uppercase tracking-widest text-ink-subtle">Workspace error</p>
-        <h1 className="heading-4 mt-3 text-ink">The workspace could not be loaded</h1>
+        <p className="caption-4 uppercase tracking-widest text-ink-subtle">
+          {t('errors.workspaceCaption')}
+        </p>
+        <h1 className="heading-4 mt-3 text-ink">{t('errors.workspaceTitle')}</h1>
         <p className="body-3 mt-3 text-ink-muted">{message}</p>
         <button
           type="button"
           className="button-base button-primary mt-6"
           onClick={() => window.location.reload()}
         >
-          Reload workspace
+          {t('errors.reloadWorkspace')}
         </button>
       </div>
     </main>

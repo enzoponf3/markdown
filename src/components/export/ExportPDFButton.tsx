@@ -1,9 +1,13 @@
+import { useLanguage } from '../../hooks/useLanguage';
+
 interface ExportPDFButtonProps {
   on_export: () => void;
   is_exporting: boolean;
 }
 
 export function ExportPDFButton({ on_export, is_exporting }: ExportPDFButtonProps) {
+  const { t } = useLanguage();
+
   return (
     <button
       type="button"
@@ -11,7 +15,7 @@ export function ExportPDFButton({ on_export, is_exporting }: ExportPDFButtonProp
       onClick={on_export}
       disabled={is_exporting}
     >
-      {is_exporting ? 'Exporting' : 'Export PDF'}
+      {is_exporting ? t('toolbar.exporting') : t('toolbar.exportPdf')}
     </button>
   );
 }

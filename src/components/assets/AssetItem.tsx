@@ -1,4 +1,5 @@
 import { useAssetUrl } from '../../hooks/useAssetUrl';
+import { useLanguage } from '../../hooks/useLanguage';
 import { format_file_size } from '../../services/asset.service';
 import type { Asset } from '../../types/asset';
 
@@ -11,6 +12,7 @@ interface AssetItemProps {
 
 export function AssetItem({ asset, on_insert, on_copy, on_delete }: AssetItemProps) {
   const object_url = useAssetUrl(asset.id);
+  const { t } = useLanguage();
 
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-line p-3">
@@ -37,21 +39,21 @@ export function AssetItem({ asset, on_insert, on_copy, on_delete }: AssetItemPro
           className="button-base button-secondary flex-1"
           onClick={() => on_insert(asset)}
         >
-          Insert
+          {t('assets.insert')}
         </button>
         <button
           type="button"
           className="button-base button-secondary flex-1"
           onClick={() => on_copy(asset)}
         >
-          Copy reference
+          {t('assets.copyReference')}
         </button>
         <button
           type="button"
           className="button-base button-ghost text-danger hover:bg-danger/10 focus-visible:outline-danger"
           onClick={() => on_delete(asset.id)}
         >
-          Delete
+          {t('assets.delete')}
         </button>
       </div>
     </article>

@@ -5,11 +5,13 @@ import { Prec } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 import {
   apply_slash_command,
   DEFAULT_SLASH_TRIGGER,
   filter_slash_commands,
   find_slash_query,
+  SLASH_COMMANDS,
   type SlashCommandDefinition,
 } from '../../services/slash-command.service';
 import { SlashCommandMenu } from './SlashCommandMenu';
@@ -73,7 +75,7 @@ const EDITOR_THEME = EditorView.theme({
     color: 'var(--ink-subtle)',
   },
   '.cm-activeLine': {
-    backgroundColor: 'var(--surface-muted)',
+    backgroundColor: 'color-mix(in srgb, var(--ink) 6%, transparent)',
   },
   '.cm-activeLineGutter': {
     backgroundColor: 'transparent',
@@ -82,10 +84,12 @@ const EDITOR_THEME = EditorView.theme({
 
 export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
   function MarkdownEditor({ value, on_change, slash_trigger = DEFAULT_SLASH_TRIGGER }, ref) {
+    const { language } = useLanguage();
     const host_ref = useRef<HTMLDivElement>(null);
     const view_ref = useRef<EditorView | null>(null);
     const on_change_ref = useRef(on_change);
     const slash_trigger_ref = useRef(slash_trigger);
+    const language_ref = useRef(language);
     const slash_state_ref = useRef<SlashMenuState | null>(null);
     const dismissed_start_ref = useRef<number | null>(null);
     const [slash_menu, set_slash_menu] = useState<SlashMenuState | null>(null);
@@ -139,6 +143,10 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
     }, [on_change]);
 
     useEffect(() => {
+      language_ref.current = language;
+    }, [language]);
+
+    useEffect(() => {
       slash_trigger_ref.current = slash_trigger;
       dismissed_start_ref.current = null;
       slash_state_ref.current = null;
@@ -188,7 +196,11 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
         }
 
         const previous = slash_state_ref.current;
-        const commands = filter_slash_commands(found.query);
+        const commands = filter_slash_commands(
+          found.query,
+          SLASH_COMMANDS,
+          language_ref.current,
+        );
         const query_changed = previous?.query !== found.query || previous?.start !== found.start;
         const last_index = Math.max(commands.length - 1, 0);
         const active_index = query_changed

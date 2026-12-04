@@ -7,10 +7,15 @@ const SUPPORTED_IMAGE_TYPES = new Set([
   'image/svg+xml',
 ]);
 
+export type AssetValidationCode = 'unsupported_type' | 'too_large';
+
 export class AssetValidationError extends Error {
-  constructor(message: string) {
+  readonly code: AssetValidationCode;
+
+  constructor(code: AssetValidationCode, message: string) {
     super(message);
     this.name = 'AssetValidationError';
+    this.code = code;
   }
 }
 
@@ -21,12 +26,13 @@ export function is_supported_image(file: Pick<File, 'type'>): boolean {
 export function validate_image(file: Pick<File, 'type' | 'size'>): void {
   if (!is_supported_image(file)) {
     throw new AssetValidationError(
+      'unsupported_type',
       'This file is not a supported image. Use PNG, JPG, WebP, or SVG.',
     );
   }
 
   if (file.size > MAX_ASSET_SIZE_BYTES) {
-    throw new AssetValidationError('This image is larger than 20 MB.');
+    throw new AssetValidationError('too_large', 'This image is larger than 20 MB.');
   }
 }
 

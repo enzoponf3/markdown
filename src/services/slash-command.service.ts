@@ -1,3 +1,10 @@
+import {
+  DEFAULT_LANGUAGE,
+  translate,
+  type Language,
+  type TranslationKey,
+} from './i18n.service';
+
 export const DEFAULT_SLASH_TRIGGER = '/';
 
 export class SlashCommandError extends Error {
@@ -26,8 +33,8 @@ export interface SlashCommandInsertion {
 
 export interface SlashCommandDefinition {
   id: SlashCommandId;
-  label: string;
-  description: string;
+  label_key: TranslationKey;
+  description_key: TranslationKey;
   insertion: SlashCommandInsertion;
 }
 
@@ -49,56 +56,56 @@ function insertion_at_end(text: string): SlashCommandInsertion {
 export const SLASH_COMMANDS: readonly SlashCommandDefinition[] = [
   {
     id: 'text',
-    label: 'Text',
-    description: 'Plain paragraph',
+    label_key: 'slash.text.label',
+    description_key: 'slash.text.description',
     insertion: insertion_at_end(''),
   },
   {
     id: 'heading-1',
-    label: 'Heading 1',
-    description: 'Level one heading',
+    label_key: 'slash.heading1.label',
+    description_key: 'slash.heading1.description',
     insertion: insertion_at_end('# '),
   },
   {
     id: 'heading-2',
-    label: 'Heading 2',
-    description: 'Level two heading',
+    label_key: 'slash.heading2.label',
+    description_key: 'slash.heading2.description',
     insertion: insertion_at_end('## '),
   },
   {
     id: 'heading-3',
-    label: 'Heading 3',
-    description: 'Level three heading',
+    label_key: 'slash.heading3.label',
+    description_key: 'slash.heading3.description',
     insertion: insertion_at_end('### '),
   },
   {
     id: 'bullet-list',
-    label: 'Bullet list',
-    description: 'Unordered list item',
+    label_key: 'slash.bulletList.label',
+    description_key: 'slash.bulletList.description',
     insertion: insertion_at_end('- '),
   },
   {
     id: 'numbered-list',
-    label: 'Numbered list',
-    description: 'Ordered list item',
+    label_key: 'slash.numberedList.label',
+    description_key: 'slash.numberedList.description',
     insertion: insertion_at_end('1. '),
   },
   {
     id: 'blockquote',
-    label: 'Blockquote',
-    description: 'Quoted paragraph',
+    label_key: 'slash.blockquote.label',
+    description_key: 'slash.blockquote.description',
     insertion: insertion_at_end('> '),
   },
   {
     id: 'separator',
-    label: 'Separator',
-    description: 'Horizontal rule',
+    label_key: 'slash.separator.label',
+    description_key: 'slash.separator.description',
     insertion: insertion_at_end('---\n'),
   },
   {
     id: 'image',
-    label: 'Image',
-    description: 'Markdown image',
+    label_key: 'slash.image.label',
+    description_key: 'slash.image.description',
     insertion: { text: '![alt text](url)', selection_start: 2, selection_end: 10 },
   },
 ];
@@ -143,9 +150,24 @@ export function find_slash_query(
   return { start: line_start + index, query };
 }
 
+export function slash_command_label(
+  command: SlashCommandDefinition,
+  language: Language = DEFAULT_LANGUAGE,
+): string {
+  return translate(language, command.label_key);
+}
+
+export function slash_command_description(
+  command: SlashCommandDefinition,
+  language: Language = DEFAULT_LANGUAGE,
+): string {
+  return translate(language, command.description_key);
+}
+
 export function filter_slash_commands(
   query: string,
   commands: readonly SlashCommandDefinition[] = SLASH_COMMANDS,
+  language: Language = DEFAULT_LANGUAGE,
 ): readonly SlashCommandDefinition[] {
   const term = query.trim().toLowerCase();
 
@@ -153,11 +175,16 @@ export function filter_slash_commands(
     return commands;
   }
 
-  return commands.filter(
-    (command) =>
-      command.label.toLowerCase().includes(term) ||
-      command.id.toLowerCase().includes(term),
-  );
+  return commands.filter((command) => {
+    const label = slash_command_label(command, language).toLowerCase();
+    const description = slash_command_description(command, language).toLowerCase();
+
+    return (
+      label.includes(term) ||
+      description.includes(term) ||
+      command.id.toLowerCase().includes(term)
+    );
+  });
 }
 
 export function apply_slash_command(

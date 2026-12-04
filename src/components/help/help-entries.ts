@@ -1,3 +1,5 @@
+import type { TranslationKey } from '../../services/i18n.service';
+
 export type HelpPreviewKind =
   | 'heading-1'
   | 'heading-2'
@@ -15,78 +17,94 @@ export type HelpPreviewKind =
   | 'image';
 
 export interface HelpEntry {
-  label: string;
+  label_key: TranslationKey;
   notation: string;
   preview: HelpPreviewKind;
 }
 
 export interface HelpSection {
-  title: string;
+  title_key: TranslationKey;
   entries: readonly HelpEntry[];
 }
 
 export const HELP_SECTIONS: readonly HelpSection[] = [
   {
-    title: 'Text',
+    title_key: 'help.section.text',
     entries: [
-      { label: 'Heading 1', notation: '# Heading 1', preview: 'heading-1' },
-      { label: 'Heading 2', notation: '## Heading 2', preview: 'heading-2' },
-      { label: 'Bold', notation: '**Bold text**', preview: 'bold' },
-      { label: 'Italic', notation: '*Italic text*', preview: 'italic' },
-      { label: 'Inline code', notation: '`inline code`', preview: 'inline-code' },
       {
-        label: 'Link',
+        label_key: 'help.entry.heading1',
+        notation: '# Heading 1',
+        preview: 'heading-1',
+      },
+      {
+        label_key: 'help.entry.heading2',
+        notation: '## Heading 2',
+        preview: 'heading-2',
+      },
+      { label_key: 'help.entry.bold', notation: '**Bold text**', preview: 'bold' },
+      {
+        label_key: 'help.entry.italic',
+        notation: '*Italic text*',
+        preview: 'italic',
+      },
+      {
+        label_key: 'help.entry.inlineCode',
+        notation: '`inline code`',
+        preview: 'inline-code',
+      },
+      {
+        label_key: 'help.entry.link',
         notation: '[Link text](https://example.com)',
         preview: 'link',
       },
     ],
   },
   {
-    title: 'Lists',
+    title_key: 'help.section.lists',
     entries: [
       {
-        label: 'Bullet list',
+        label_key: 'help.entry.bulletList',
         notation: '- Bullet item\n- Another item',
         preview: 'bullet-list',
       },
       {
-        label: 'Numbered list',
+        label_key: 'help.entry.numberedList',
         notation: '1. First item\n2. Second item',
         preview: 'numbered-list',
       },
       {
-        label: 'Task list',
+        label_key: 'help.entry.taskList',
         notation: '- [ ] Todo\n- [x] Done',
         preview: 'task-list',
       },
     ],
   },
   {
-    title: 'Blocks',
+    title_key: 'help.section.blocks',
     entries: [
       {
-        label: 'Blockquote',
+        label_key: 'help.entry.blockquote',
         notation: '> Quoted paragraph',
         preview: 'blockquote',
       },
-      { label: 'Separator', notation: '---', preview: 'separator' },
+      { label_key: 'help.entry.separator', notation: '---', preview: 'separator' },
       {
-        label: 'Code block',
+        label_key: 'help.entry.codeBlock',
         notation: '```\nconst answer = 42;\n```',
         preview: 'code-block',
       },
       {
-        label: 'Table',
+        label_key: 'help.entry.table',
         notation: '| A | B |\n| - | - |\n| 1 | 2 |',
         preview: 'table',
       },
     ],
   },
   {
-    title: 'Images',
+    title_key: 'help.section.images',
     entries: [
       {
-        label: 'Local image',
+        label_key: 'help.entry.image',
         notation: '![Alt text](asset:<image-id>)',
         preview: 'image',
       },

@@ -158,7 +158,20 @@
                 "When text is selected the color will be inverted and the background of it will be the primary",
                 "The default theme will follow the system, but it can be toggled using a button located in the toolbar"
             ],
-            "status": "in_progress"
+            "status": "done"
+        },
+        {
+            "id": 12,
+            "name": "translation",
+            "title": "Translation",
+            "description": "Add the Spanish translation",
+            "acceptance": [
+                "Add i18n to translate the website",
+                "Add the Spanish translation",
+                "The default language will be same as the system",
+                "Add a language selector to the toolbar at the end of it"
+            ],
+            "status": "done"
         }
     ]
 }

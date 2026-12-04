@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { HELP_SECTIONS } from '../src/components/help/help-entries';
 import { HelpButton } from '../src/components/help/HelpButton';
+import { translate } from '../src/services/i18n.service';
 
 describe('markdown help content', () => {
   it('covers the basic markdown constructs', () => {
@@ -39,10 +40,12 @@ describe('markdown help content', () => {
     expect(new Set(notations).size).toBe(notations.length);
 
     for (const section of HELP_SECTIONS) {
-      expect(section.title.length).toBeGreaterThan(0);
+      expect(translate('en', section.title_key).length).toBeGreaterThan(0);
+      expect(translate('es', section.title_key).length).toBeGreaterThan(0);
 
       for (const entry of section.entries) {
-        expect(entry.label.length).toBeGreaterThan(0);
+        expect(translate('en', entry.label_key).length).toBeGreaterThan(0);
+        expect(translate('es', entry.label_key).length).toBeGreaterThan(0);
         expect(entry.notation.trim().length).toBeGreaterThan(0);
       }
     }

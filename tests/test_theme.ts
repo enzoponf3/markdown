@@ -14,7 +14,6 @@ import {
   THEME_COLORS,
   THEME_STORAGE_KEY,
   theme_from_system,
-  theme_toggle_label,
   type ThemeRoot,
   type ThemeStorage,
 } from '../src/services/theme.service';
@@ -70,11 +69,9 @@ describe('theme resolution', () => {
     expect(theme_from_system(false)).toBe('light');
   });
 
-  it('toggles between light and dark with a matching label', () => {
+  it('toggles between light and dark', () => {
     expect(next_theme('light')).toBe('dark');
     expect(next_theme('dark')).toBe('light');
-    expect(theme_toggle_label('light')).toBe('Switch to dark theme');
-    expect(theme_toggle_label('dark')).toBe('Switch to light theme');
   });
 });
 
@@ -188,6 +185,17 @@ describe('theme stylesheet', () => {
     );
     expect(source).toContain("color: 'var(--canvas)'");
     expect(source).toContain("borderLeftColor: 'var(--primary)'");
+  });
+
+  it('keeps the active line translucent so it cannot hide the selection', () => {
+    const source = read_project_file('../src/components/editor/MarkdownEditor.tsx');
+
+    expect(source).toMatch(
+      /'\.cm-activeLine': \{\s*backgroundColor: 'color-mix\(in srgb, var\(--ink\) 6%, transparent\)'/,
+    );
+    expect(source).not.toMatch(
+      /'\.cm-activeLine': \{\s*backgroundColor: 'var\(--surface-muted\)'/,
+    );
   });
 
   it('highlights asset references and task markers in the primary color', () => {
