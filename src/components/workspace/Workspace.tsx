@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { create_article } from '../../db/articles';
 import { useAutosave } from '../../hooks/useAutosave';
 import { useLanguage } from '../../hooks/useLanguage';
+import { count_words } from '../../services/article.service';
 import { ClipboardError, write_clipboard_text } from '../../services/clipboard.service';
 import { create_asset_markdown } from '../../services/markdown.service';
 import { DEFAULT_SLASH_TRIGGER } from '../../services/slash-command.service';
@@ -20,6 +21,7 @@ import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEdi
 import { SlashTriggerButton } from '../editor/SlashTriggerButton';
 import { HelpButton } from '../help/HelpButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
+import { ArticlesButton } from './ArticlesButton';
 import { MarkdownFileDropZone } from './MarkdownFileDropZone';
 import { Toolbar } from './Toolbar';
 
@@ -45,7 +47,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
 
   const retry_save = useAutosave(article_id, title, content);
 
-  const word_count = content.trim() ? content.trim().split(/\s+/).length : 0;
+  const word_count = count_words(content);
   const word_count_label = t(
     word_count === 1 ? 'editor.wordCountOne' : 'editor.wordCountOther',
     { count: word_count },
@@ -172,6 +174,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         </div>
       </main>
 
+      <ArticlesButton />
       <HelpButton />
       <MarkdownFileDropZone on_status={set_status_message} />
     </div>

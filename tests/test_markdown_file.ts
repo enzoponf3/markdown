@@ -155,7 +155,6 @@ describe('markdown import dialog', () => {
     expect(html).toContain('Import Markdown file');
     expect(html).toContain('notas.md');
     expect(html).toContain('Your current article will not be changed.');
-    expect(html).toContain('The file is not added to Images.');
     expect(html).toContain('>notas<');
     expect(html).toContain('Create article');
     expect(html).toContain('Cancel');

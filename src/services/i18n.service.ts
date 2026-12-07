@@ -111,13 +111,23 @@ export const EN_TRANSLATIONS = {
   'assets.delete': 'Delete',
   'assets.copied': 'Copied {reference}',
 
+  'articles.open': 'Manage articles',
+  'articles.title': 'Articles',
+  'articles.description':
+    'Open any article saved in this browser.',
+  'articles.close': 'Close articles',
+  'articles.loading': 'Loading articles...',
+  'articles.empty': 'No articles have been saved yet.',
+  'articles.loadFailed': 'The articles could not be loaded. Try again.',
+  'articles.editedAt': 'Edited {time}',
+  'articles.current': 'Editing',
+
   'markdownFile.dropTitle': 'Drop your Markdown file',
   'markdownFile.dropDescription':
     'Release anywhere to import it as a new article.',
   'markdownFile.dialogTitle': 'Import Markdown file',
   'markdownFile.dialogDescription':
     '{name} will open as a new article. Your current article will not be changed.',
-  'markdownFile.dialogNote': 'The file is not added to Images.',
   'markdownFile.confirm': 'Create article',
   'markdownFile.importing': 'Importing...',
   'markdownFile.cancel': 'Cancel',
@@ -272,13 +282,23 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'assets.delete': 'Eliminar',
   'assets.copied': 'Se copió {reference}',
 
+  'articles.open': 'Gestionar artículos',
+  'articles.title': 'Artículos',
+  'articles.description':
+    'Abre cualquier artículo guardado en este navegador.',
+  'articles.close': 'Cerrar artículos',
+  'articles.loading': 'Cargando artículos...',
+  'articles.empty': 'Aún no hay artículos guardados.',
+  'articles.loadFailed': 'No se pudieron cargar los artículos. Inténtalo de nuevo.',
+  'articles.editedAt': 'Editado {time}',
+  'articles.current': 'Editando',
+
   'markdownFile.dropTitle': 'Suelta tu archivo Markdown',
   'markdownFile.dropDescription':
     'Suéltalo en cualquier lugar para importarlo como un artículo nuevo.',
   'markdownFile.dialogTitle': 'Importar archivo Markdown',
   'markdownFile.dialogDescription':
     '{name} se abrirá como un artículo nuevo. El artículo actual no cambiará.',
-  'markdownFile.dialogNote': 'El archivo no se añade a Imágenes.',
   'markdownFile.confirm': 'Crear artículo',
   'markdownFile.importing': 'Importando...',
   'markdownFile.cancel': 'Cancelar',

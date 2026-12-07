@@ -199,7 +199,7 @@
                 "Each row will have the number, title, word count and last edit time",
                 "On click open the article"
             ],
-            "status": "pending"
+            "status": "done"
         }
     ]
 }

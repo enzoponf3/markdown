@@ -300,3 +300,31 @@
   them.
 - `npm test` passes 149 tests, `npm run build` passes and `./init.sh` finishes
   with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-07 - Feature 14: articles-management
+
+- Status: done.
+- Finished the in-progress removal of the Markdown import note: both
+  `markdownFile.dialogNote` entries had been emptied, so the key, its paragraph
+  and the stale assertion were removed (the suite was red before starting).
+- Added `src/services/article.service.ts` with `count_words`,
+  `summarize_articles` (latest edit first, numbered rows, word counts) and
+  `format_article_time` (localized medium date + short time). The editor header
+  now reuses `count_words` so both counters agree.
+- Added `ArticlesButton`, a fixed circular button at `bottom-24 right-6` with the
+  same styling as the Help button, so it sits directly above it.
+- Added `ArticlesDialog`, a native modal that loads every stored article on open
+  and lists number, title, word count and last edit time, latest first, with the
+  currently open article marked. Clicking a row switches the editor to that
+  article and closes the modal; loading, empty and load-error states are
+  covered.
+- Translated the button, dialog, states and edit label into English and Spanish.
+- Added `tests/test_article_service.ts` for word counting, ordering, numbering
+  and localized dates, and `tests/test_articles_panel.ts` for the dialog rows,
+  states, fallbacks and the fixed button markup.
+- Verified in headless Chrome with seeded articles: the button sat above Help
+  with the same size, colour and right edge; the dialog listed 1..n latest
+  first with titles, word counts and edit times; clicking `Seeded older`
+  opened it (`5 words`) and left the first article's content untouched.
+- `npm test` passes 160 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.

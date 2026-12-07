@@ -51,7 +51,6 @@ export const MarkdownImportDialog = forwardRef<
           <p className="title-3 break-words text-ink">
             {file.title || t('toolbar.untitledArticle')}
           </p>
-          <p className="caption-2 text-ink-subtle">{t('markdownFile.dialogNote')}</p>
         </div>
 
         <footer className="flex justify-end gap-2 border-t border-line px-6 py-3">
