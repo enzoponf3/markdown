@@ -172,6 +172,34 @@
                 "Add a language selector to the toolbar at the end of it"
             ],
             "status": "done"
+        },
+        {
+            "id": 13,
+            "name": "markdown-files",
+            "title": "Markdown File",
+            "description": "Paste markdown text to the editor",
+            "acceptance": [
+                "Add the ability to drop markdown files to the website",
+                "Dropping a markdown file will paste the text to the editor",
+                "A confirmation modal will ask if you are sure",
+                "The text from the file will create a new file not replace the one currently in the editor",
+                "The markdown file will not be saved so it wont be listed in the assets panel either"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 14,
+            "name": "articles-management",
+            "title": "Articles management ",
+            "description": "Add a button to manage the articles created",
+            "acceptance": [
+                "Add a button above the help button, following the same design",
+                "When you click/touch it a modal will show all the articles that are stored",
+                "The information will show one row per article and sorted by last time edited, latest first",
+                "Each row will have the number, title, word count and last edit time",
+                "On click open the article"
+            ],
+            "status": "pending"
         }
     ]
 }

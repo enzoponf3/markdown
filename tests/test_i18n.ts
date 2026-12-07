@@ -176,8 +176,8 @@ describe('language selector', () => {
     expect(english).toContain('aria-haspopup="listbox"');
     expect(english).toContain('aria-expanded="false"');
     expect(english).toContain('role="listbox"');
-    expect(english).toContain('English');
-    expect(english).toContain('Español');
+    expect(english).toContain('>EN<');
+    expect(english).toContain('>ES<');
     expect(english).toMatch(/data-language="en"[^>]*aria-selected="true"/);
     expect(english).toMatch(/data-language="es"[^>]*aria-selected="false"/);
 
@@ -206,7 +206,9 @@ describe('language selector', () => {
       }),
     );
 
-    expect(html.indexOf('Español')).toBeGreaterThan(html.indexOf('Export PDF'));
+    expect(html.indexOf('data-language="es"')).toBeGreaterThan(
+      html.indexOf('Export PDF'),
+    );
   });
 });
 

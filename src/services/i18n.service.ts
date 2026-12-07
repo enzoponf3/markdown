@@ -60,6 +60,8 @@ export const EN_TRANSLATIONS = {
   'status.pdfExportedOne': 'PDF exported with {count} page.',
   'status.pdfExportedOther': 'PDF exported with {count} pages.',
   'status.pdfFailed': 'The PDF could not be generated. Try again.',
+  'status.markdownImported': 'Imported {name} as a new article.',
+  'status.markdownImportFailed': 'The Markdown file could not be imported.',
 
   'editor.title': 'Editor',
   'editor.wordCountOne': '{count} word',
@@ -108,6 +110,21 @@ export const EN_TRANSLATIONS = {
   'assets.copyReference': 'Copy reference',
   'assets.delete': 'Delete',
   'assets.copied': 'Copied {reference}',
+
+  'markdownFile.dropTitle': 'Drop your Markdown file',
+  'markdownFile.dropDescription':
+    'Release anywhere to import it as a new article.',
+  'markdownFile.dialogTitle': 'Import Markdown file',
+  'markdownFile.dialogDescription':
+    '{name} will open as a new article. Your current article will not be changed.',
+  'markdownFile.dialogNote': 'The file is not added to Images.',
+  'markdownFile.confirm': 'Create article',
+  'markdownFile.importing': 'Importing...',
+  'markdownFile.cancel': 'Cancel',
+  'markdownFile.unsupported':
+    'Only Markdown files (.md, .markdown) can be imported.',
+  'markdownFile.empty': 'This Markdown file is empty.',
+  'markdownFile.readFailed': 'The Markdown file could not be read.',
 
   'preview.title': 'Preview',
   'preview.live': 'Live',
@@ -203,6 +220,9 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'status.pdfExportedOne': 'PDF exportado con {count} página.',
   'status.pdfExportedOther': 'PDF exportado con {count} páginas.',
   'status.pdfFailed': 'No se pudo generar el PDF. Inténtalo de nuevo.',
+  'status.markdownImported': 'Se importó {name} como un artículo nuevo.',
+  'status.markdownImportFailed':
+    'No se pudo importar el archivo Markdown.',
 
   'editor.title': 'Editor',
   'editor.wordCountOne': '{count} palabra',
@@ -251,6 +271,21 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'assets.copyReference': 'Copiar referencia',
   'assets.delete': 'Eliminar',
   'assets.copied': 'Se copió {reference}',
+
+  'markdownFile.dropTitle': 'Suelta tu archivo Markdown',
+  'markdownFile.dropDescription':
+    'Suéltalo en cualquier lugar para importarlo como un artículo nuevo.',
+  'markdownFile.dialogTitle': 'Importar archivo Markdown',
+  'markdownFile.dialogDescription':
+    '{name} se abrirá como un artículo nuevo. El artículo actual no cambiará.',
+  'markdownFile.dialogNote': 'El archivo no se añade a Imágenes.',
+  'markdownFile.confirm': 'Crear artículo',
+  'markdownFile.importing': 'Importando...',
+  'markdownFile.cancel': 'Cancelar',
+  'markdownFile.unsupported':
+    'Solo se pueden importar archivos Markdown (.md, .markdown).',
+  'markdownFile.empty': 'Este archivo Markdown está vacío.',
+  'markdownFile.readFailed': 'No se pudo leer el archivo Markdown.',
 
   'preview.title': 'Vista previa',
   'preview.live': 'En vivo',

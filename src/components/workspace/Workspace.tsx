@@ -20,6 +20,7 @@ import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEdi
 import { SlashTriggerButton } from '../editor/SlashTriggerButton';
 import { HelpButton } from '../help/HelpButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
+import { MarkdownFileDropZone } from './MarkdownFileDropZone';
 import { Toolbar } from './Toolbar';
 
 export function Workspace({ initial_notice = null }: { initial_notice?: string | null }) {
@@ -172,6 +173,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
       </main>
 
       <HelpButton />
+      <MarkdownFileDropZone on_status={set_status_message} />
     </div>
   );
 }

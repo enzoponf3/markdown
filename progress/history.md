@@ -268,3 +268,35 @@
   active option remained visible through a full wrap.
 - `npm test` passes 138 tests, `npm run build` passes and `./init.sh` finishes
   with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-07 - Feature 13: markdown-files
+
+- Status: done.
+- Added `src/services/markdown-file.service.ts` with Markdown extension/MIME
+  validation, filename-to-title extraction (path and extension stripping),
+  UTF-8 safe text reading and named `MarkdownFileError` codes for unsupported,
+  empty and unreadable files.
+- Added `MarkdownFileDropZone`: it listens for file drags anywhere on the page,
+  shows a drop overlay and opens a confirmation dialog when a Markdown file is
+  released. Non-Markdown files are ignored, so image drops keep using the asset
+  uploader.
+- Added `MarkdownImportDialog`, a native modal that names the file and explains
+  that the current article is untouched and the file is not added to Images.
+  Confirming creates a new article from the text and opens it in the editor;
+  cancelling or pressing Escape discards the drop.
+- Wired the drop zone into `Workspace` and translated the overlay, dialog,
+  errors and status messages into English and Spanish.
+- Added `tests/test_markdown_file.ts` covering validation, title extraction,
+  Unicode/CRLF reading, every error path, the import flow (new article, current
+  article and assets untouched) and the confirmation dialog markup.
+- Verified in headless Chrome by dispatching real `DragEvent`s: the overlay
+  appeared on dragenter and disappeared on dragleave, the dialog named
+  `Browser Test.md`, confirming created a second article with the file content
+  while the first article remained unchanged and the asset count stayed at 0,
+  cancelling created nothing and dropping a PNG was ignored.
+- Fixed the two stale language selector assertions in `tests/test_i18n.ts`
+  (the committed selector renders `EN`/`ES`, not the full language names); they
+  were already failing before this feature and no production code changed for
+  them.
+- `npm test` passes 149 tests, `npm run build` passes and `./init.sh` finishes
+  with exit code 0 when run through Git Bash on Windows.
