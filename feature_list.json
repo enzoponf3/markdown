@@ -200,6 +200,267 @@
                 "On click open the article"
             ],
             "status": "done"
+        },
+        {
+            "id": 15,
+            "name": "header-title-and-actions",
+            "title": "Keep the article title visible and give the header a real hierarchy",
+            "priority": "P0",
+            "description": "The editable title is a flex sibling of the toolbar buttons and collapses to 0 px around 768 px; at 390 px it drops below two rows of actions. Give the title its own row, group the actions, and fix the language menu width (w-20 clips 'Español'). Files: src/components/workspace/Toolbar.tsx, src/components/workspace/LanguageSelector.tsx.",
+            "acceptance": [
+                "At 640, 768, 900, 1024 and 1440 px the title input is visible and at least 12rem wide, or fills its own row",
+                "Below 768 px the title occupies its own full-width row above the action group",
+                "The action group (theme, new article, share, export, language) wraps without pushing the title out of view",
+                "The language menu shows 'English' and 'Español' on one line at 390 and 1440",
+                "The title keeps its visible label and the saved state stays announced",
+                "Rendered-markup tests cover the title row and its label; npm run build exits 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 16,
+            "name": "actions-out-of-floating-buttons",
+            "title": "Move Articles and Help from floating buttons into the header",
+            "priority": "P0",
+            "description": "Two fixed FABs duplicate toolbar actions and cover editor text at 390 and the panel seam at 900. Move the Articles and Help triggers into the header action group (Help inside the overflow/settings menu) and remove the fixed positioning. Supersedes the placement in features 9 and 14; dialogs keep their content. Update tests/test_help.ts and tests/test_articles_panel.ts, which assert fixed, bottom-24 and rounded-full.",
+            "acceptance": [
+                "No fixed action button remains on the workspace; fixed and rounded-full are gone from the triggers",
+                "Articles opens from a labelled header control and Help from the header or overflow menu",
+                "Both dialogs keep their current content, keyboard behavior and focus handling",
+                "At 390x844, 768x1024 and 900x800 no fixed control covers the editor or the preview",
+                "tests/test_help.ts and tests/test_articles_panel.ts assert the new placement and pass",
+                "npm run build exits 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 17,
+            "name": "contrast-and-border-tokens",
+            "title": "Fix contrast of primary buttons, subtle text and panel borders",
+            "priority": "P0",
+            "description": "White on the dark primary measures 4.47:1 (AA needs 4.5); ink-subtle on surface-muted measures 4.24:1 in light; panel lines are 1.32:1 against white. Adjust src/styles/globals.css and record the new values. Supersedes the exact colour values listed in feature 11.",
+            "acceptance": [
+                "White text on the primary button measures at least 4.5:1 in light and dark",
+                "ink-subtle on surface-muted measures at least 4.5:1 in light and dark",
+                "Panels are visibly separated in light mode: canvas-to-card or border-to-card contrast is at least 1.5:1, and the measured values are written in docs/ or the session log",
+                "No state relies on colour alone (error text keeps a label, the current article keeps its badge)",
+                "tests/test_tokens.ts computes the contrast of each documented token pair and fails below the thresholds"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 18,
+            "name": "touch-targets",
+            "title": "Raise every touch target to 44x44 px",
+            "priority": "P0",
+            "description": "Header controls are 36 px (size-9, py-2) and the asset collapse control is 32 px. Expand hit areas at and below the tablet width without changing icon size; keep 8 px between neighbours. Files: Toolbar, LanguageSelector, ThemeToggleButton, AssetManager, dialog buttons.",
+            "acceptance": [
+                "At 390x844 every interactive control outside running text measures at least 44x44 CSS px",
+                "Adjacent targets keep at least 8 px of separation",
+                "Icon-only controls keep their 16 or 20 px glyphs; the extra size comes from padding or an expanded hit area",
+                "Desktop visual density is unchanged above 1024 px",
+                "Rendered-markup tests assert the touch-size classes on the header controls"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 19,
+            "name": "assets-empty-state",
+            "title": "One empty state and a labelled asset count",
+            "priority": "P0",
+            "description": "The assets panel shows two empty boxes that repeat the same instruction and a bare '0'. Merge them, label the count and add plural-aware translations in src/services/i18n.service.ts.",
+            "acceptance": [
+                "With no assets the panel shows exactly one empty state, below the uploader",
+                "The count reads '0 images', '1 image' and 'n images' (and the Spanish equivalents)",
+                "The count text is exposed to assistive tech; no unlabelled number is rendered",
+                "The empty state does not repeat the uploader's file-type or size hint",
+                "Translation tests cover both singular and plural forms in en and es"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 20,
+            "name": "accessible-names-and-headings",
+            "title": "Fix ARIA self-references, the missing h1 and control labels",
+            "priority": "P0",
+            "description": "AssetManager's collapse buttons carry aria-controls pointing at their own ancestor. The workspace has no h1 and the Help dialog introduces one. The asset count has no label. Fix the semantics and update tests/test_asset_panel.ts, which asserts the current aria-controls.",
+            "acceptance": [
+                "The collapse/expand control lives outside the panel it controls, or aria-controls is removed; no element references its own ancestor",
+                "The workspace exposes one h1: the article title input, or a visually hidden h1 named after the title",
+                "Heading order in the workspace runs h1 to h2 with no skipped level; the Help dialog does not introduce a second h1",
+                "Every icon-only control has an accessible name; the asset count is labelled",
+                "tests/test_asset_panel.ts and any new header test assert the new markup and pass"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 21,
+            "name": "icon-set-consistency",
+            "title": "Replace text glyphs with the shared SVG icon set",
+            "priority": "P0",
+            "description": "Controls mix 1.75 px SVG icons (theme, globe, articles) with text glyphs '?', 'x', '<', '>' and '/'. Draw the missing icons in the same set and use one size scale. The slash trigger keeps its configurable key visible as text.",
+            "acceptance": [
+                "No control label is a bare text glyph; close, collapse, help and slash use SVGs with 1.75 stroke and round caps",
+                "Icons use 16 or 20 px consistently and are aria-hidden when a visible or SR-only label exists",
+                "The slash trigger keeps its configured key as text and stays readable at 390",
+                "Rendered-markup tests assert that the close, collapse and help controls contain an svg",
+                "Verified in light and dark at 1440 and 390"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 22,
+            "name": "reduced-motion-guard",
+            "title": "Respect prefers-reduced-motion",
+            "priority": "P0",
+            "description": "The app transitions colours and scales buttons unconditionally. Add a global reduced-motion rule: no transitions, no transform-based press, nothing left hidden. File: src/styles/globals.css.",
+            "acceptance": [
+                "With prefers-reduced-motion: reduce, transitions and active scales are effectively zero (0.01ms) and no motion runs on load",
+                "No content depends on an animation to appear (panels, dialogs, save status)",
+                "The guard covers buttons, cards, dialogs and the drag overlay",
+                "Verified in Chrome with reduced-motion emulation at 1440 and 390"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 23,
+            "name": "workspace-hierarchy",
+            "title": "Make one writing surface: editor dominant, preview on paper, assets a rail",
+            "priority": "P1",
+            "description": "Assets, Editor and Preview are the same card; the empty assets panel holds 280 px. Restructure: auto-collapsed assets rail on first run, dominant editor, paper-style preview, and a status bar carrying saved state, word count and local storage info. One container radius (12) and one control radius (8). Files: Workspace.tsx, DocumentPreview.tsx, AssetManager.tsx, Toolbar.tsx, globals.css.",
+            "acceptance": [
+                "The three panels no longer share one visual treatment: the editor is the widest surface, the preview has a paper ground and no card border, the assets rail is secondary",
+                "At 1440 the editor column is wider than the preview column; the assets rail is 56 px collapsed and 280 px expanded",
+                "The assets rail starts collapsed when there are zero assets and remembers the user's choice for the session",
+                "A status bar shows saved state, word count and article/asset counts; header and panel headers stop repeating them",
+                "Panels use radius 12 and controls radius 8; no rounded-full control remains",
+                "The title stays visible at 640 to 1440 (regression check for task 15)",
+                "Rendered-markup tests cover the rail, status bar and preview ground; npm run build exits 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 24,
+            "name": "editor-typography",
+            "title": "Make the editor read like prose, not source code",
+            "priority": "P1",
+            "description": "Line numbers, gutters and raw markers at body size make a writing tool look like a code editor. Hide line numbers by default (keep the capability), dim Markdown punctuation, scale headings and style blockquotes and lists inside CodeMirror. File: src/components/editor/MarkdownEditor.tsx.",
+            "acceptance": [
+                "Line numbers are off by default; an explicit option restores them and the editor behavior with them on is preserved (feature 3 stays satisfied)",
+                "Markdown markers (#, ##, >, -, *, [ ]) are visually dimmed relative to the text",
+                "Headings render larger and heavier in the editor; code blocks keep monospace",
+                "The editor has no gutter or active-line highlight when line numbers are off",
+                "The editor keeps at least 1.6 line-height and the panel has no horizontal scroll at 768",
+                "Tests cover the default line-number option"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 25,
+            "name": "preview-typography",
+            "title": "Give the preview a readable measure and document type scale",
+            "priority": "P1",
+            "description": "The preview is 16px/1.5 with a 768px measure: about 95 characters at 900px and 55 at 1440. Set a 60 to 75ch measure, 17 to 18px body at 1.6+ line-height, a distinct heading scale and consistent paragraph rhythm; PDF export inherits it. Files: src/styles/globals.css, src/components/preview/DocumentPreview.tsx.",
+            "acceptance": [
+                "The preview body measure stays between 60 and 75 characters at 900, 1024 and 1440",
+                "Body text is at least 17 px with a line-height of at least 1.6",
+                "h1, h2 and h3 differ by at least a 1.3 step and paragraph spacing is consistent",
+                "Code, tables, blockquotes and task lists keep their current rendering",
+                "PDF export still paginates and all feature 6 tests pass",
+                "Verified in light and dark at 900, 1024 and 1440"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 26,
+            "name": "tablet-write-preview",
+            "title": "Give tablet widths a Write/Preview switch instead of a stacked page",
+            "priority": "P1",
+            "description": "Below lg (1024) the grid collapses to one column: assets, then a 70vh scrolling editor, then the preview. Between 768 and 1023 show one surface with Write/Preview tabs; keep three columns at 1024 and above. Files: Workspace.tsx, Toolbar.tsx.",
+            "acceptance": [
+                "At 768x1024 and 900x800 the workspace shows one surface with a Write/Preview switch, not three stacked panels",
+                "The switch is keyboard operable, announced, and states which view is active",
+                "Switching preserves editor content and scroll position",
+                "At 1024x768 and 1440x900 the three-column layout is unchanged",
+                "No nested page-plus-panel scrolling at 768 to 1023",
+                "Rendered-markup tests cover the switch and its labels"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 27,
+            "name": "mobile-shell",
+            "title": "Rebuild the phone layout as an app, not a stacked desktop",
+            "priority": "P1",
+            "description": "At 390 the header takes three rows, assets take a full panel and the editor and preview each scroll inside the page. Add a single app bar (title plus overflow), assets as a sheet, and one scrolling surface per mode. Depends on tasks 23 and 26.",
+            "acceptance": [
+                "At 390x844 the app bar is at most two rows: title and an overflow with share, export, theme, language, articles and help",
+                "Assets open in a sheet or drawer over the content and close with Escape or a visible close control",
+                "The page scrolls once per mode; neither the editor nor the preview creates a nested scroll container",
+                "Every action is reachable without horizontal scrolling and targets stay 44x44 (task 18)",
+                "Verified at 390x844 and 320x780 in light and dark"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 28,
+            "name": "brand-identity",
+            "title": "Decide the brand and replace the placeholder mark and palette",
+            "priority": "P2",
+            "description": "The 'M' tile in a red square next to the word Markdown is a placeholder, and red is used both for the brand accent and for errors. Record the identity decision (name, mark, palette) in docs/, then apply it to tokens and the header. Supersedes the exact colour values in feature 11; the theme switch and the language switch stay.",
+            "acceptance": [
+                "An identity note in docs/ states the name, mark and palette with hex values and the reason for each",
+                "The header uses the chosen wordmark or mark; no coloured letter tile remains",
+                "The error colour and the brand accent are visually distinguishable and documented",
+                "Accent, canvas, surface, ink and border tokens are listed for light and dark",
+                "The contrast thresholds from task 17 still pass",
+                "Verified at 1440 and 390 in light and dark"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 29,
+            "name": "first-run-copy",
+            "title": "Replace the scaffold sample with a real first-run document",
+            "priority": "P2",
+            "description": "The default document says 'What ships in this scaffold' and 'Add your own article'. Ship a short starter document or a template picker that states the local-first promise in the product's voice. Files: src/app/sample-markdown.ts, src/services/i18n.service.ts.",
+            "acceptance": [
+                "No user-facing string contains 'scaffold', 'placeholder', 'sample note' or 'Add your own article' as an instruction",
+                "The first-run document names the product, what it stores and where (browser, no account) in plain language",
+                "The sample demonstrates headings, lists, a quote, a table and a code block",
+                "English and Spanish versions are both updated",
+                "Tests cover the i18n keys used by the first-run state"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 30,
+            "name": "state-screens",
+            "title": "Make loading, empty and error states match the new shell",
+            "priority": "P2",
+            "description": "The loading skeleton still draws three equal pulse cards; the error screen and empty states are one-offs. Align them with the new hierarchy and copy. Files: src/app/App.tsx, AssetManager.tsx, ArticlesDialog.tsx.",
+            "acceptance": [
+                "The loading state mirrors the real panel geometry (rail, editor, paper preview) and announces aria-busy",
+                "The error screen names what failed and offers one reload action; no raw stack or error code is shown",
+                "Empty states for assets, articles and the editor use one message each and no duplicated instruction",
+                "All states verified at 390 and 1440 in light and dark"
+            ],
+            "status": "pending"
+        },
+        {
+            "id": 31,
+            "name": "motion-polish",
+            "title": "Add the missing hover and press feedback",
+            "priority": "P2",
+            "description": "Everything is a uniform 300ms colour change; linked cards and the uploader do not respond physically. Add a 2px lift on linked cards, a press state on buttons, and 150ms hover transitions, all inside the reduced-motion guard from task 22.",
+            "acceptance": [
+                "Article rows and any linked card lift 2 px on hover and return on leave",
+                "Buttons step on hover and press to 0.98 within 80 to 120ms; no control tilts",
+                "Hover transitions are 150ms and do not delay state changes",
+                "The reduced-motion guard from task 22 still disables all of it",
+                "Verified with the pointer at 1440; keyboard focus rings are unchanged"
+            ],
+            "status": "pending"
         }
     ]
 }

@@ -159,7 +159,7 @@ export function MarkdownFileDropZone({ on_status }: MarkdownFileDropZoneProps) {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-canvas/80 p-6 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg rounded-2xl border-2 border-dashed border-primary bg-surface p-8 text-center shadow-2xl">
+          <div className="w-full max-w-lg rounded border-2 border-dashed border-primary bg-surface p-8 text-center shadow-2xl">
             <p className="title-2 text-ink">{t('markdownFile.dropTitle')}</p>
             <p className="body-4 mt-2 text-ink-muted">
               {t('markdownFile.dropDescription')}

@@ -135,8 +135,6 @@ describe('theme toggle button', () => {
       createElement(Toolbar, {
         title: 'Article',
         on_title_change: noop,
-        is_saving: false,
-        saved_at: null,
         save_error: null,
         on_new_article: noop,
         on_share: noop,
@@ -166,7 +164,8 @@ describe('theme stylesheet', () => {
 
     expect(dark_section).toContain('--canvas: hsl(0 0% 3%);');
     expect(dark_section).toContain('--ink: #ffffff;');
-    expect(dark_section).toContain('--primary: hsl(350 90% 49%);');
+    expect(dark_section).toContain('--primary: hsl(350 90% 46%);');
+    expect(dark_section).toContain('--primary-hover: hsl(350 90% 40%);');
   });
 
   it('inverts the selection using the primary color', () => {

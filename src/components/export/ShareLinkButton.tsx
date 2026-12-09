@@ -9,7 +9,7 @@ export function ShareLinkButton({ on_share, disabled = false }: ShareLinkButtonP
   const { t } = useLanguage();
 
   return (
-    <button type="button" className="button-base button-secondary" onClick={on_share} disabled={disabled}>
+    <button type="button" className="button-base button-primary rounded-none" onClick={on_share} disabled={disabled}>
       {t('toolbar.shareLink')}
     </button>
   );

@@ -53,14 +53,21 @@ describe('markdown help content', () => {
 });
 
 describe('help button', () => {
-  it('renders a fixed circular trigger and a closed native modal', () => {
+  it('renders a header help trigger and a closed native modal', () => {
     const html = renderToStaticMarkup(createElement(HelpButton));
 
     expect(html).toContain('Open Markdown help');
-    expect(html).toContain('fixed');
-    expect(html).toContain('rounded-full');
+    expect(html).toContain('button-base button-ghost');
+    expect(html).not.toContain('fixed');
+    expect(html).not.toContain('rounded-full');
+    expect(html).toContain('<svg');
     expect(html).toContain('<dialog');
     expect(html).toContain('aria-labelledby="markdown-help-title"');
+    expect(html).toContain('<h2 id="markdown-help-title"');
+    expect(html).toContain('<h3');
+    expect(html.match(/<h1/g) ?? []).toHaveLength(0);
+    expect(html.slice(html.indexOf('<dialog'))).toContain('<svg');
+    expect(html).not.toContain('>×<');
     expect(html).toContain('**Bold text**');
   });
 });

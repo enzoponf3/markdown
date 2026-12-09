@@ -328,3 +328,159 @@
   opened it (`5 words`) and left the first article's content untouched.
 - `npm test` passes 160 tests, `npm run build` passes and `./init.sh` finishes
   with exit code 0 when run through Git Bash on Windows.
+
+## 2026-12-08 - P0 design fixes: features 15-22
+
+- Status: done (all eight P0 tasks).
+- Header: the article title now owns a full-width row below 768 px, keeps at
+  least 12rem above it, and the saved state stays under the title. Articles and
+  Help moved from fixed FABs into the header action group; no fixed action
+  button remains. The language menu shows `English` and `Espa�ol` on one line.
+- Tokens: dark primary is `hsl(350 90% 46%)` (white text 4.96:1), hover 40%
+  (6.23:1); light primary is 42% (5.80:1) and hover 34% (7.89:1). Light
+  `ink-subtle` is 42% (4.76:1 on muted, 5.33:1 on white); panel `line` is 82%
+  (1.53:1) and `line-strong` 72% (1.98:1). Dark `line` is 22% (1.60:1).
+- Touch targets: `.button-base` enforces 44x44 below 1024 px, then restores
+  desktop density. Header controls keep 8 px gaps; icon glyphs stay 16/20 px.
+- Assets: one empty state below the uploader, plural-aware labelled counts in
+  English and Spanish (`0 images`, `1 image`, `4 im�genes`), no unlabelled
+  number, no self-referencing `aria-controls`.
+- Accessibility: one workspace h1 (the title input, named from the title), Help
+  at h2/h3, every icon control named, and all icons share a 1.75 px SVG set.
+  The slash trigger keeps the configured key as text.
+- Motion: a global `prefers-reduced-motion: reduce` guard reduces transitions
+  and animations to 0.01 ms, removes the press transform and keeps content
+  visible.
+- Added `tests/test_tokens.ts`, `tests/test_toolbar.ts` and
+  `tests/test_slash_trigger.ts`; updated the help, articles, asset panel, i18n
+  and theme suites.
+- Verified in Chrome at 390, 640, 768, 900, 1024 and 1440 px: title widths
+  358/608/602/733/258/674 px, smallest controls 44 px below 1024 and 36 px on
+  desktop, 8 px gaps, one-line language menu and no floating actions. Light and
+  dark captures at 1440 and 390 confirm contrast, borders and icon consistency.
+  Reduced-motion emulation reports `1e-05s` durations with nothing hidden.
+- `npm test` passes 25 files / 175 tests, `npm run build` exits 0 and
+  `./init.sh` passes through Git Bash on Windows.
+
+## 2026-12-08 - P1 design fixes: features 23-27
+
+- Status: done (all five P1 tasks).
+
+### Task 23 - workspace hierarchy
+
+- Added `StatusBar` with saved state, word count, article count, asset count and
+  "Saved in this browser"; removed the saved line from the header and the word
+  and asset counts from the panel headers.
+- Assets rail starts collapsed when the store has no assets and keeps the user's
+  toggle for the session.
+- Desktop grid is `3.5rem/17.5rem + 1.15fr + 1fr`, so the editor is wider than
+  the preview at 1440.
+- Preview is a paper sheet (`rounded bg-surface shadow-sm`) on a borderless
+  canvas ground; the editor keeps the bordered card.
+- Panels use radius 12 and controls radius 8; the remaining `rounded-full` badge
+  is now `rounded-lg`.
+- Article count refreshes from `list_articles` when the article changes.
+
+Measured in Chrome (dark, fresh profile):
+
+| viewport | editor | preview | rail | title | status |
+|----------|--------|---------|------|-------|--------|
+| 1024x768 | 484 | 420 | 56 | 237x38 | visible |
+| 1440x900 collapsed | 706 | 614 | 56 | 653x38 | visible |
+| 1440x900 expanded | 586 | 510 | 280 | 653x38 | visible |
+| 640x900 | 608 | 608 | horizontal | 608x44 | visible |
+| 390x844 | 358 | 358 | horizontal | 358x44 | visible |
+
+- Preview reports `border-width: 0` and a 12px radius; every button reports 8px;
+  zero `rounded-full` elements remain.
+- Added `tests/test_status_bar.ts` and `tests/test_workspace_layout.ts`; updated
+  the toolbar, asset panel, i18n and theme suites.
+- `npm test`: 27 files / 184 tests passing. `npm run build`: exit 0.
+
+### Task 24 - editor typography
+
+- `DEFAULT_SHOW_LINE_NUMBERS` is `false`; the `show_line_numbers` prop restores
+  the gutter, fold gutter and active-line highlight for feature 3.
+- The editor uses the sans stack at 16 px / 1.7; headings scale 1.5/1.3/1.15 with
+  heavier weights, and `tags.monospace` keeps inline and fenced code monospace.
+- Markdown markers (`tags.processingInstruction`), separators and comments use
+  the subtle ink token instead of body ink.
+- `.editor-host:not(.show-line-numbers)` hides `.cm-gutters` and clears the
+  active-line background.
+- Measured in Chrome at 768, 1024 and 1440: gutter `display: none`, active-line
+  background transparent, line-height 27.2 px (16 px font), marker colour
+  `rgb(148,148,148)` against white body text, and zero horizontal scroll.
+- Added `tests/test_editor_typography.ts` covering the default option, line
+  height, marker colour, heading scale and monospace code.
+- `npm test`: 28 files / 189 tests passing. `npm run build`: exit 0.
+
+### Task 25 - preview typography
+
+- The paper is capped at `68ch`; body text is 18 px at line-height 1.7.
+- Headings step 2.25 / 1.7 / 1.3 rem: h1 to h2 1.324 and h2 to h3 1.308, both
+  at least 1.3. Paragraph rhythm is `mt-5`, and heading margins stay consistent.
+- Code blocks, tables, blockquotes and task-list checkboxes are unchanged and
+  still render in the sample article.
+- Browser measurements in light and dark at 900, 1024 and 1440: body 18 px,
+  line-height 1.7, measure rule 68.07ch at every viewport, heading ratios
+  1.3235 and 1.3077, and one each of `pre`, `table`, `blockquote` and three
+  task checkboxes.
+- PDF export still uses the same preview element; all feature 6 tests pass.
+- Added `tests/test_preview_typography.ts` for the measure, body size, heading
+  steps, rhythm and retained block styles.
+- `npm test`: 29 files / 194 tests passing. `npm run build`: exit 0.
+
+### Task 26 - tablet Write/Preview switch
+
+- Between 768 and 1023 the editor and preview become one card with a
+  `Write`/`Preview` tablist; the inactive panel stays mounted with `md:hidden`,
+  so content and scroll survive a switch.
+- Tabs use `role="tab"`, `aria-selected`, `aria-controls` and roving `tabIndex`;
+  ArrowLeft/ArrowRight switch and move focus.
+- The workspace is `md:h-dvh` with an `auto_minmax(0,1fr)` grid, so the page
+  does not scroll while the active panel scrolls internally.
+- At 1024 and 1440 the tablist is hidden and the three-column grid returns
+  unchanged.
+- Measured: 768 and 900 show one surface with page scroll 0; ArrowRight selected
+  Preview and focused `preview-tab`; 1024 grid `56/483.5/420.5`; 1440 grid
+  `56/706/614`.
+- Added `tests/test_tablet_view.ts` for the tablist, panel wiring, active state,
+  mounted panels and native buttons.
+- `npm test`: 30 files / 199 tests passing. `npm run build`: exit 0.
+
+### Task 27 - mobile shell
+
+- Below 768 the wrapping desktop header is hidden and a one-row app bar takes
+  over: brand mark, title input and a 44 px overflow trigger.
+- The overflow panel holds new article, images, share, export, language
+  (English/Espanol), theme, articles and help; it closes on Escape, an outside
+  pointer or when the viewport reaches the tablet breakpoint.
+- Assets moved into a bottom sheet over the content with a visible close control
+  and Escape support; the in-flow rail is `md:block` only. Inserting an asset
+  closes the sheet.
+- Write/Preview tabs now also show on phones. Each mode renders one surface that
+  grows with the page: `.cm-scroller` becomes `overflow: visible; height: auto`
+  and the preview drops its inner scroller, so the page is the only scroll
+  container.
+- Menu rows and language choices measure 44 px high at 320 and 390; no
+  horizontal overflow in either width.
+
+Measured in Chrome (fresh profile, light and dark):
+
+| viewport | header rows | page scroll | editor overflow | nested scrollers | horizontal |
+|----------|-------------|-------------|-----------------|------------------|------------|
+| 390x844 write | 1 | 834-861 | visible | 0 | 0 |
+| 390x844 menu | 2 | 1267-1294 | visible | 0 | 0 |
+| 390x844 preview | 1 | 1381 | n/a | 0 | 0 |
+| 320x780 write | 1 | 1068-1096 | visible | 0 | 0 |
+| 320x780 menu | 2 | 1501-1529 | visible | 0 | 0 |
+| 320x780 preview | 1 | 1751 | n/a | 0 | 0 |
+
+- Assets sheet opens at both widths and closes on Escape; the close control is
+  44x44. Menu action targets are 44 px high, with a minimum width of 144 px at
+  320 and 179 px at 390.
+- Tablet and desktop re-checked: 768 shows one tabbed surface with page scroll
+  0; 1024 grid `56/483.5/420.5`; 1440 grid `56/706/614`.
+- Added `tests/test_mobile_shell.ts` covering the app bar, overflow contents,
+  touch targets, sheet, tabs and the single-scroll rules.
+- `npm test`: 31 files / 208 tests passing. `npm run build`: exit 0.

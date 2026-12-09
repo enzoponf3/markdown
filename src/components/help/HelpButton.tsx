@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
+import { CloseIcon, HelpIcon } from '../icons';
 import { HELP_SECTIONS, type HelpPreviewKind } from './help-entries';
 
 function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
@@ -24,7 +25,7 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
       return <em className="italic">{t('help.preview.italic')}</em>;
     case 'inline-code':
       return (
-        <code className="rounded bg-surface-muted px-1 py-0.5 font-mono text-sm text-ink">
+        <code className="bg-surface-muted px-1 py-0.5 font-mono text-sm text-ink">
           {t('help.preview.inlineCode')}
         </code>
       );
@@ -50,11 +51,11 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
       return (
         <ul className="flex flex-col gap-1">
           <li className="flex items-center gap-2">
-            <span className="inline-grid size-4 place-items-center rounded border border-line-strong" />
+            <span className="inline-grid size-4 place-items-center border border-line-strong" />
             {t('help.preview.todo')}
           </li>
           <li className="flex items-center gap-2">
-            <span className="inline-grid size-4 place-items-center rounded border border-primary bg-primary text-[10px] leading-none text-on-primary">
+            <span className="inline-grid size-4 place-items-center border border-primary bg-primary text-[10px] leading-none text-on-primary">
               ✓
             </span>
             {t('help.preview.done')}
@@ -71,7 +72,7 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
       return <hr className="border-line-strong" />;
     case 'code-block':
       return (
-        <pre className="overflow-x-auto rounded-lg bg-code-surface p-3 text-left text-xs text-code-ink">
+        <pre className="overflow-x-auto bg-code-surface p-3 text-left text-xs text-code-ink">
           <code>const answer = 42;</code>
         </pre>
       );
@@ -94,14 +95,22 @@ function HelpPreview({ kind }: { kind: HelpPreviewKind }) {
       );
     case 'image':
       return (
-        <span className="inline-flex h-16 w-24 items-center justify-center rounded-lg border border-dashed border-line-strong bg-surface-muted text-xs text-ink-subtle">
+        <span className="inline-flex h-16 w-24 items-center justify-center border border-dashed border-line-strong bg-surface-muted text-xs text-ink-subtle">
           {t('help.preview.image')}
         </span>
       );
   }
 }
 
-export function HelpButton() {
+interface HelpButtonProps {
+  show_label?: boolean;
+  dialog_id?: string;
+}
+
+export function HelpButton({
+  show_label = false,
+  dialog_id = 'markdown-help',
+}: HelpButtonProps = {}) {
   const { t } = useLanguage();
   const dialog_ref = useRef<HTMLDialogElement>(null);
 
@@ -164,37 +173,35 @@ export function HelpButton() {
     <>
       <button
         type="button"
-        className="fixed bottom-6 right-6 z-40 grid size-12 place-items-center rounded-full bg-primary text-on-primary shadow-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
+        className={`button-base button-ghost rounded-none ${show_label ? 'w-full justify-start' : 'size-9 p-0'}`}
         aria-haspopup="dialog"
+        aria-label={t('help.open')}
+        title={t('help.open')}
         onClick={open_help}
       >
-        <span aria-hidden="true" className="text-xl font-semibold">
-          ?
-        </span>
-        <span className="sr-only">{t('help.open')}</span>
+        <HelpIcon />
+        {show_label ? <span>{t('help.open')}</span> : null}
       </button>
 
       <dialog
         ref={dialog_ref}
-        aria-labelledby="markdown-help-title"
+        aria-labelledby={`${dialog_id}-title`}
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] overflow-hidden border border-line bg-surface p-0 text-ink shadow-2xl"
       >
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
             <div>
-              <h1 id="markdown-help-title" className="title-2 text-ink">
+              <h2 id={`${dialog_id}-title`} className="title-2 text-ink">
                 {t('help.title')}
-              </h1>
+              </h2>
               <p className="body-6 mt-1 text-ink-muted">
                 {t('help.description')}
               </p>
             </div>
             <form method="dialog">
-              <button type="submit" className="button-base button-ghost">
-                <span aria-hidden="true" className="text-xl leading-none">
-                  ×
-                </span>
+              <button type="submit" className="button-base button-ghost rounded-none">
+                <CloseIcon />
                 <span className="sr-only">{t('help.close')}</span>
               </button>
             </form>
@@ -204,12 +211,12 @@ export function HelpButton() {
             <div className="flex flex-col gap-6">
               {HELP_SECTIONS.map((section) => (
                 <section key={section.title_key}>
-                  <h2 className="title-3 text-ink">{t(section.title_key)}</h2>
+                  <h3 className="title-3 text-ink">{t(section.title_key)}</h3>
                   <ul className="mt-3 flex flex-col gap-2">
                     {section.entries.map((entry) => (
                       <li
                         key={entry.notation}
-                        className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center"
+                        className="grid gap-2 border border-line p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center"
                       >
                         <div>
                           <p className="caption-4 uppercase tracking-widest text-ink-subtle">
@@ -232,7 +239,7 @@ export function HelpButton() {
 
           <footer className="flex justify-end border-t border-line px-6 py-3">
             <form method="dialog">
-              <button type="submit" className="button-base button-primary">
+              <button type="submit" className="button-base button-primary rounded-none">
                 {t('help.gotIt')}
               </button>
             </form>

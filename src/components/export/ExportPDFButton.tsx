@@ -11,7 +11,7 @@ export function ExportPDFButton({ on_export, is_exporting }: ExportPDFButtonProp
   return (
     <button
       type="button"
-      className="button-base button-primary"
+      className="button-base button-secondary rounded-none"
       onClick={on_export}
       disabled={is_exporting}
     >

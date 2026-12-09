@@ -121,7 +121,7 @@ function LoadingScreen() {
         {['assets', 'editor', 'preview'].map((panel) => (
           <div
             key={panel}
-            className="h-[60vh] animate-pulse rounded-2xl border border-line bg-surface"
+            className="h-[60vh] animate-pulse border border-line"
           />
         ))}
       </div>
@@ -134,7 +134,7 @@ function ErrorScreen({ message }: { message: string }) {
 
   return (
     <main className="grid min-h-dvh place-items-center bg-canvas px-4">
-      <div className="w-full max-w-lg rounded-2xl border border-line bg-surface p-8">
+      <div className="w-full max-w-lg rounded border border-line bg-surface p-8">
         <p className="caption-4 uppercase tracking-widest text-ink-subtle">
           {t('errors.workspaceCaption')}
         </p>

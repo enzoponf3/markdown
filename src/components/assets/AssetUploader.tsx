@@ -35,11 +35,10 @@ export function AssetUploader({ on_files, is_uploading }: AssetUploaderProps) {
     <div>
       <div
         {...getRootProps({ role: 'button', 'aria-label': t('assets.uploadLabel') })}
-        className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-4 py-6 text-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isDragActive
-            ? 'border-primary bg-surface-muted'
-            : 'border-line-strong bg-surface-muted hover:border-primary'
-        }`}
+        className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded border border-dashed px-4 py-6 text-center transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isDragActive
+          ? 'border-primary'
+          : 'border-line-strong hover:border-primary'
+          }`}
       >
         <input {...getInputProps()} />
         <p className="title-4 text-ink">

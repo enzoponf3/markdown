@@ -76,6 +76,8 @@ describe('articles dialog', () => {
     expect(html).toContain('Edited ');
     expect(html).toContain('aria-current="true"');
     expect(html).toContain('>Editing<');
+    expect(html).toContain('<svg');
+    expect(html).not.toContain('>×<');
   });
 
   it('falls back to the untitled label for nameless articles', () => {
@@ -110,15 +112,17 @@ describe('articles dialog', () => {
 });
 
 describe('articles button', () => {
-  it('renders a fixed circular button above the help button', () => {
+  it('renders a labelled header trigger that opens the dialog', () => {
     const html = renderToStaticMarkup(createElement(ArticlesButton));
 
     expect(html).toContain('aria-label="Manage articles"');
     expect(html).toContain('aria-haspopup="dialog"');
-    expect(html).toContain('fixed');
-    expect(html).toContain('bottom-24');
-    expect(html).toContain('right-6');
-    expect(html).toContain('rounded-full');
+    expect(html).toContain('button-ghost');
+    expect(html).toContain('<svg');
+    expect(html).toContain('>Articles<');
+    expect(html).not.toContain('fixed');
+    expect(html).not.toContain('bottom-24');
+    expect(html).not.toContain('rounded-full');
     expect(html).not.toContain('<dialog');
   });
 });

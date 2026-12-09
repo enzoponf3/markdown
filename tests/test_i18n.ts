@@ -138,6 +138,14 @@ describe('translations', () => {
       'Image unavailable: photo.png',
     );
   });
+
+  it('labels the asset count in singular and plural', () => {
+    expect(translate('en', 'assets.countOne', { count: 1 })).toBe('1 image');
+    expect(translate('en', 'assets.countOther', { count: 0 })).toBe('0 images');
+    expect(translate('en', 'assets.countOther', { count: 4 })).toBe('4 images');
+    expect(translate('es', 'assets.countOne', { count: 1 })).toBe('1 imagen');
+    expect(translate('es', 'assets.countOther', { count: 4 })).toBe('4 imágenes');
+  });
 });
 
 describe('language store', () => {
@@ -177,7 +185,9 @@ describe('language selector', () => {
     expect(english).toContain('aria-expanded="false"');
     expect(english).toContain('role="listbox"');
     expect(english).toContain('>EN<');
-    expect(english).toContain('>ES<');
+    expect(english).toContain('English');
+    expect(english).toContain('Español');
+    expect(english).toContain('Language: English');
     expect(english).toMatch(/data-language="en"[^>]*aria-selected="true"/);
     expect(english).toMatch(/data-language="es"[^>]*aria-selected="false"/);
 
@@ -194,8 +204,6 @@ describe('language selector', () => {
       createElement(Toolbar, {
         title: 'Article',
         on_title_change: noop,
-        is_saving: false,
-        saved_at: null,
         save_error: null,
         on_new_article: noop,
         on_share: noop,
@@ -220,8 +228,6 @@ describe('spanish interface', () => {
       createElement(Toolbar, {
         title: 'Artículo',
         on_title_change: noop,
-        is_saving: false,
-        saved_at: null,
         save_error: null,
         on_new_article: noop,
         on_share: noop,
@@ -233,7 +239,6 @@ describe('spanish interface', () => {
     );
 
     expect(html).toContain('Artículo sin título');
-    expect(html).toContain('Listo');
     expect(html).toContain('Nuevo artículo');
     expect(html).toContain('Compartir enlace');
     expect(html).toContain('Exportar PDF');

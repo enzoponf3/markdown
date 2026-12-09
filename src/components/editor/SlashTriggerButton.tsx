@@ -4,6 +4,7 @@ import {
   DEFAULT_SLASH_TRIGGER,
   normalize_slash_trigger,
 } from '../../services/slash-command.service';
+import { SlashIcon } from '../icons';
 
 interface SlashTriggerButtonProps {
   trigger: string;
@@ -57,8 +58,9 @@ export function SlashTriggerButton({
         aria-expanded={is_open}
         onClick={() => (is_open ? close_settings() : open_settings())}
       >
-        {t('editor.slashKey')}
-        <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-muted">
+        <SlashIcon />
+        <span>{t('editor.slashKey')}</span>
+        <span className="bg-surface-muted px-2 py-0.5 font-mono text-xs text-ink-muted">
           {trigger}
         </span>
       </button>
@@ -67,7 +69,7 @@ export function SlashTriggerButton({
         <div
           role="dialog"
           aria-label={t('editor.slashSettings')}
-          className="absolute right-0 top-full z-20 mt-2 w-64 rounded-xl border border-line bg-surface p-3 shadow-xl"
+          className="absolute right-0 top-full z-20 mt-2 w-64 border border-line bg-surface p-3 shadow-xl"
         >
           <form className="flex flex-col gap-3" onSubmit={handle_submit}>
             <label className="title-4 text-ink" htmlFor="slash-trigger-input">
@@ -78,7 +80,7 @@ export function SlashTriggerButton({
               value={draft}
               onChange={(event) => set_draft(event.target.value)}
               autoFocus
-              className="w-full rounded-lg border border-line-strong bg-surface px-3 py-2 font-mono text-sm text-ink focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="w-full border border-line-strong bg-surface px-3 py-2 font-mono text-sm text-ink focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
             <p className="text-xs text-ink-subtle">
               {t('editor.triggerHelp')}

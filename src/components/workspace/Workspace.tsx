@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { create_article } from '../../db/articles';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { create_article, list_articles } from '../../db/articles';
 import { useAutosave } from '../../hooks/useAutosave';
 import { useLanguage } from '../../hooks/useLanguage';
 import { count_words } from '../../services/article.service';
@@ -19,10 +19,10 @@ import type { Asset } from '../../types/asset';
 import { AssetManager } from '../assets/AssetManager';
 import { MarkdownEditor, type MarkdownEditorHandle } from '../editor/MarkdownEditor';
 import { SlashTriggerButton } from '../editor/SlashTriggerButton';
-import { HelpButton } from '../help/HelpButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
-import { ArticlesButton } from './ArticlesButton';
+import { AssetsSheet } from './AssetsSheet';
 import { MarkdownFileDropZone } from './MarkdownFileDropZone';
+import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 
 export function Workspace({ initial_notice = null }: { initial_notice?: string | null }) {
@@ -30,6 +30,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   const article_id = useWorkspaceStore((state) => state.article_id);
   const title = useWorkspaceStore((state) => state.title);
   const content = useWorkspaceStore((state) => state.content);
+  const assets = useWorkspaceStore((state) => state.assets);
   const saved_at = useWorkspaceStore((state) => state.saved_at);
   const is_saving = useWorkspaceStore((state) => state.is_saving);
   const save_error = useWorkspaceStore((state) => state.save_error);
@@ -41,17 +42,36 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   );
   const [is_exporting, set_exporting] = useState(false);
   const [slash_trigger, set_slash_trigger] = useState(DEFAULT_SLASH_TRIGGER);
-  const [is_assets_collapsed, set_assets_collapsed] = useState(false);
+  const [is_assets_collapsed, set_assets_collapsed] = useState(
+    () => useWorkspaceStore.getState().assets.length === 0,
+  );
+  const [article_count, set_article_count] = useState(1);
+  const [tablet_view, set_tablet_view] = useState<'write' | 'preview'>('write');
+  const [is_assets_sheet_open, set_assets_sheet_open] = useState(false);
   const preview_ref = useRef<HTMLElement>(null);
   const editor_ref = useRef<MarkdownEditorHandle>(null);
 
   const retry_save = useAutosave(article_id, title, content);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    list_articles()
+      .then((articles) => {
+        if (!cancelled) {
+          set_article_count(articles.length);
+        }
+      })
+      .catch(() => {
+        // The status bar keeps the last known count if the list cannot be read.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [article_id]);
+
   const word_count = count_words(content);
-  const word_count_label = t(
-    word_count === 1 ? 'editor.wordCountOne' : 'editor.wordCountOther',
-    { count: word_count },
-  );
 
   async function handle_new_article() {
     set_status_message(null);
@@ -111,19 +131,29 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
 
   function handle_insert_asset(asset: Asset) {
     editor_ref.current?.insert_text(create_asset_markdown(asset));
+    set_assets_sheet_open(false);
   }
 
   function toggle_assets_panel() {
     set_assets_collapsed((collapsed) => !collapsed);
   }
 
+  function handle_tab_keydown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+      return;
+    }
+
+    event.preventDefault();
+    const next = tablet_view === 'write' ? 'preview' : 'write';
+    set_tablet_view(next);
+    document.getElementById(`${next}-tab`)?.focus();
+  }
+
   return (
-    <div className="min-h-dvh bg-canvas text-ink">
+    <div className="flex min-h-dvh flex-col bg-canvas text-ink md:h-dvh md:overflow-hidden">
       <Toolbar
         title={title}
         on_title_change={set_title}
-        is_saving={is_saving}
-        saved_at={saved_at}
         save_error={save_error}
         on_new_article={handle_new_article}
         on_share={handle_share}
@@ -131,16 +161,16 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         is_exporting={is_exporting}
         on_retry_save={retry_save}
         status_message={status_message}
+        on_open_assets={() => set_assets_sheet_open(true)}
       />
 
       <main
-        className={`mx-auto grid max-w-[1600px] gap-4 p-4 ${
-          is_assets_collapsed
-            ? 'lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)]'
-            : 'lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]'
-        }`}
+        className={`mx-auto grid w-full max-w-[1600px] min-h-0 flex-1 px-4 md:grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] ${is_assets_collapsed
+          ? 'lg:grid-cols-[3.5rem_minmax(0,1.15fr)_minmax(0,1fr)]'
+          : 'lg:grid-cols-[17.5rem_minmax(0,1.15fr)_minmax(0,1fr)]'
+          }`}
       >
-        <div className="min-h-0 min-w-0 lg:h-[calc(100dvh-7.5rem)]">
+        <div className="hidden min-h-0 min-w-0 md:block">
           <AssetManager
             on_insert={handle_insert_asset}
             is_collapsed={is_assets_collapsed}
@@ -148,35 +178,100 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
           />
         </div>
 
-        <section className="flex h-[70vh] min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:h-[calc(100dvh-7.5rem)]">
-          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-            <h2 className="title-3 text-ink">{t('editor.title')}</h2>
-            <div className="flex items-center gap-3">
-              <span className="caption-4 text-ink-subtle">{word_count_label}</span>
-              <SlashTriggerButton
-                trigger={slash_trigger}
-                on_trigger_change={set_slash_trigger}
-              />
-            </div>
+        <section className="contents md:flex md:min-h-0 md:flex-col md:overflow-hidden md:border md:border-line md:bg-surface lg:contents">
+          <div
+            role="tablist"
+            aria-label={t('workspace.view')}
+            className="flex shrink-0 items-center gap-2 border-b border-line px-4 py-3 lg:hidden"
+            onKeyDown={handle_tab_keydown}
+          >
+            <button
+              id="write-tab"
+              type="button"
+              role="tab"
+              aria-selected={tablet_view === 'write'}
+              aria-controls="write-panel"
+              tabIndex={tablet_view === 'write' ? 0 : -1}
+              className={`button-base rounded-none ${tablet_view === 'write' ? 'bg-surface-muted text-ink' : 'button-ghost'
+                }`}
+              onClick={() => set_tablet_view('write')}
+            >
+              {t('workspace.write')}
+            </button>
+            <button
+              id="preview-tab"
+              type="button"
+              role="tab"
+              aria-selected={tablet_view === 'preview'}
+              aria-controls="preview-panel"
+              tabIndex={tablet_view === 'preview' ? 0 : -1}
+              className={`button-base rounded-none ${tablet_view === 'preview' ? 'bg-surface-muted text-ink' : 'button-ghost'
+                }`}
+              onClick={() => set_tablet_view('preview')}
+            >
+              {t('workspace.preview')}
+            </button>
           </div>
-          <div className="min-h-0 flex-1">
-            <MarkdownEditor
-              ref={editor_ref}
-              value={content}
-              on_change={set_content}
-              slash_trigger={slash_trigger}
+
+          <div
+            id="write-panel"
+            role="tabpanel"
+            aria-labelledby="write-tab"
+            className={`min-w-0 bg-transparent ${tablet_view === 'write' ? 'block' : 'hidden'
+              } md:flex-1 ${tablet_view === 'write' ? 'md:flex' : 'md:hidden'
+              } lg:block`}
+          >
+            <section className="flex min-w-0 flex-col overflow-hidden border-line max-md:h-auto max-md:min-h-[60vh] max-md:overflow-visible md:h-full md:min-h-0 md:max-lg:rounded-none md:max-lg:border-0 lg:h-full">
+              <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                <h2 className="title-3 text-ink">{t('editor.title')}</h2>
+                <SlashTriggerButton
+                  trigger={slash_trigger}
+                  on_trigger_change={set_slash_trigger}
+                />
+              </div>
+              <div className="min-h-0 flex-1 max-md:flex-none">
+                <MarkdownEditor
+                  ref={editor_ref}
+                  value={content}
+                  on_change={set_content}
+                  slash_trigger={slash_trigger}
+                />
+              </div>
+            </section>
+          </div>
+
+          <div
+            id="preview-panel"
+            role="tabpanel"
+            aria-labelledby="preview-tab"
+            className={`min-w-0 ${tablet_view === 'preview' ? 'block' : 'hidden'
+              } md:h-auto md:flex-1 ${tablet_view === 'preview' ? 'md:flex' : 'md:hidden'
+              } lg:block`}
+          >
+            <DocumentPreview
+              content={content}
+              preview_ref={preview_ref}
+              className="md:max-lg:rounded-none"
             />
           </div>
         </section>
+      </main >
 
-        <div className="h-[70vh] min-h-0 min-w-0 lg:h-[calc(100dvh-7.5rem)]">
-          <DocumentPreview content={content} preview_ref={preview_ref} />
-        </div>
-      </main>
+      <AssetsSheet
+        is_open={is_assets_sheet_open}
+        on_close={() => set_assets_sheet_open(false)}
+        on_insert={handle_insert_asset}
+      />
 
-      <ArticlesButton />
-      <HelpButton />
+      <StatusBar
+        is_saving={is_saving}
+        saved_at={saved_at}
+        word_count={word_count}
+        article_count={article_count}
+        asset_count={assets.length}
+      />
+
       <MarkdownFileDropZone on_status={set_status_message} />
-    </div>
+    </div >
   );
 }

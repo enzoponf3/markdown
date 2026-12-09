@@ -4,6 +4,7 @@ import {
   format_article_time,
   summarize_articles,
 } from '../../services/article.service';
+import { CloseIcon } from '../icons';
 import type { Article } from '../../types/article';
 
 interface ArticlesDialogProps {
@@ -39,7 +40,7 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
           event.preventDefault();
           on_close();
         }}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-hidden rounded border border-line bg-surface p-0 text-ink shadow-2xl"
       >
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
@@ -56,12 +57,10 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
             </div>
             <button
               type="button"
-              className="button-base button-ghost"
+              className="button-base button-ghost rounded-none"
               onClick={on_close}
             >
-              <span aria-hidden="true" className="text-xl leading-none">
-                ×
-              </span>
+              <CloseIcon />
               <span className="sr-only">{t('articles.close')}</span>
             </button>
           </header>
@@ -108,13 +107,12 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
                             on_open(article);
                           }
                         }}
-                        className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors duration-150 ${
-                          is_current
-                            ? 'border-primary bg-surface-muted'
-                            : 'border-line hover:border-primary hover:bg-surface-muted'
-                        }`}
+                        className={`flex w-full items-center gap-3 rounded-none border p-3 text-left transition-colors duration-150 ${is_current
+                          ? 'border-primary bg-surface-muted'
+                          : 'border-line hover:border-primary hover:bg-surface-muted'
+                          }`}
                       >
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-muted text-sm font-semibold text-ink-muted">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-none bg-surface-muted text-sm font-semibold text-ink-muted">
                           {summary.number}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -136,7 +134,7 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
                           </span>
                         </span>
                         {is_current ? (
-                          <span className="caption-4 shrink-0 rounded-full bg-primary px-2 py-1 uppercase tracking-wide text-on-primary">
+                          <span className="caption-4 shrink-0 rounded-none bg-primary px-2 py-1 uppercase tracking-wide text-on-primary">
                             {t('articles.current')}
                           </span>
                         ) : null}
@@ -151,7 +149,7 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
           <footer className="flex justify-end border-t border-line px-6 py-3">
             <button
               type="button"
-              className="button-base button-secondary"
+              className="button-base button-secondary rounded-none"
               onClick={on_close}
             >
               {t('articles.close')}

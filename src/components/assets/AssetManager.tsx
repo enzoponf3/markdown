@@ -6,6 +6,7 @@ import { ClipboardError, write_clipboard_text } from '../../services/clipboard.s
 import { create_asset_reference } from '../../services/markdown.service';
 import { useWorkspaceStore } from '../../store/workspace-store';
 import type { Asset } from '../../types/asset';
+import { ChevronLeftIcon, ChevronRightIcon } from '../icons';
 import { AssetItem } from './AssetItem';
 import { AssetUploader } from './AssetUploader';
 
@@ -13,12 +14,14 @@ interface AssetManagerProps {
   on_insert: (asset: Asset) => void;
   is_collapsed: boolean;
   on_toggle_collapsed: () => void;
+  variant?: 'panel' | 'sheet';
 }
 
 export function AssetManager({
   on_insert,
   is_collapsed,
   on_toggle_collapsed,
+  variant = 'panel',
 }: AssetManagerProps) {
   const { t } = useLanguage();
   const assets = useWorkspaceStore((state) => state.assets);
@@ -88,54 +91,49 @@ export function AssetManager({
     }
   }
 
-  if (is_collapsed) {
+  if (variant === 'panel' && is_collapsed) {
     return (
-      <aside
-        id="assets-panel"
-        className="flex h-full min-h-0 min-w-0 flex-row items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-surface px-3 py-2 lg:flex-col lg:px-0 lg:py-3"
-      >
+      <aside className="flex h-full min-h-0 min-w-0 flex-row items-center justify-center gap-3 overflow-hidden px-3 py-2 lg:flex-col lg:px-0 lg:py-3">
         <button
           type="button"
-          className="button-base button-ghost size-8 p-0"
+          className="button-base button-ghost size-9 p-0"
           aria-label={t('assets.expandPanel')}
           aria-expanded={false}
-          aria-controls="assets-panel"
           onClick={on_toggle_collapsed}
         >
-          <span aria-hidden="true" className="text-lg leading-none">
-            ›
-          </span>
+          <ChevronRightIcon />
         </button>
-        <span className="caption-4 uppercase tracking-widest text-ink-subtle lg:[writing-mode:vertical-rl]">
+        <span className="lg:p-2 caption-4 uppercase tracking-widest text-ink-subtle lg:[writing-mode:vertical-rl]">
           {t('assets.images')}
         </span>
       </aside>
     );
   }
 
+  const is_sheet = variant === 'sheet';
+
   return (
     <aside
-      id="assets-panel"
-      className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+      className={
+        is_sheet
+          ? 'flex h-full min-h-0 min-w-0 flex-col'
+          : 'flex h-full min-h-0 min-w-0 flex-col overflow-hidden  lg:border-r border-line '
+      }
     >
-      <div className="flex items-center justify-between border-b border-line px-4 py-3">
-        <h2 className="title-3 text-ink">{t('assets.title')}</h2>
-        <div className="flex items-center gap-2">
-          <span className="caption-4 text-ink-subtle">{assets.length}</span>
+      {is_sheet ? null : (
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <h2 className="title-3 text-ink">{t('assets.title')}</h2>
           <button
             type="button"
-            className="button-base button-ghost size-8 p-0"
+            className="button-base button-ghost size-9 p-0"
             aria-label={t('assets.collapsePanel')}
             aria-expanded={true}
-            aria-controls="assets-panel"
             onClick={on_toggle_collapsed}
           >
-            <span aria-hidden="true" className="text-lg leading-none">
-              ‹
-            </span>
+            <ChevronLeftIcon />
           </button>
         </div>
-      </div>
+      )}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         <AssetUploader on_files={handle_files} is_uploading={is_uploading} />
 
@@ -152,7 +150,7 @@ export function AssetManager({
         ) : null}
 
         {assets.length === 0 ? (
-          <div className="rounded-xl border border-line bg-surface-muted p-4">
+          <div className="rounded border border-line p-4">
             <p className="title-4 text-ink">{t('assets.emptyTitle')}</p>
             <p className="body-6 mt-1 text-ink-muted">
               {t('assets.emptyDescription')}

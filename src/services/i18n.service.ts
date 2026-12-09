@@ -13,6 +13,11 @@ export const LANGUAGE_LABELS: Record<Language, string> = {
   es: 'ES',
 };
 
+export const LANGUAGE_NAMES: Record<Language, string> = {
+  en: 'English',
+  es: 'Español',
+};
+
 export const EN_TRANSLATIONS = {
   'app.documentTitle': 'Markdown workspace',
   'app.loadingWorkspace': 'Loading workspace',
@@ -50,6 +55,7 @@ export const EN_TRANSLATIONS = {
   'toolbar.language': 'Language',
   'toolbar.switchToDark': 'Switch to dark theme',
   'toolbar.switchToLight': 'Switch to light theme',
+  'toolbar.moreActions': 'More article actions',
 
   'status.newArticleCreated': 'New article created.',
   'status.newArticleFailed': 'A new article could not be created.',
@@ -76,6 +82,14 @@ export const EN_TRANSLATIONS = {
   'editor.noBlocks': 'No blocks match this query.',
   'editor.slashHint': 'Arrow keys navigate · Enter inserts · Esc closes',
 
+  'statusBar.articlesOne': '{count} article',
+  'statusBar.articlesOther': '{count} articles',
+  'statusBar.storage': 'Saved in this browser',
+
+  'workspace.view': 'Writing view',
+  'workspace.write': 'Write',
+  'workspace.preview': 'Preview',
+
   'slash.text.label': 'Text',
   'slash.text.description': 'Plain paragraph',
   'slash.heading1.label': 'Heading 1',
@@ -97,11 +111,14 @@ export const EN_TRANSLATIONS = {
 
   'assets.title': 'Assets',
   'assets.images': 'Images',
+  'assets.countOne': '{count} image',
+  'assets.countOther': '{count} images',
   'assets.expandPanel': 'Expand images panel',
   'assets.collapsePanel': 'Collapse images panel',
+  'assets.closeSheet': 'Close images',
   'assets.emptyTitle': 'No images yet',
   'assets.emptyDescription':
-    'Drop an image to build a reference you can insert into the article.',
+    'Images you upload appear here, ready to insert into the article.',
   'assets.uploadLabel': 'Upload images',
   'assets.uploading': 'Uploading images',
   'assets.dropHere': 'Drop images here',
@@ -220,6 +237,7 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'toolbar.language': 'Idioma',
   'toolbar.switchToDark': 'Cambiar al tema oscuro',
   'toolbar.switchToLight': 'Cambiar al tema claro',
+  'toolbar.moreActions': 'Más acciones del artículo',
 
   'status.newArticleCreated': 'Se creó un artículo nuevo.',
   'status.newArticleFailed': 'No se pudo crear un artículo nuevo.',
@@ -247,6 +265,14 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'editor.noBlocks': 'Ningún bloque coincide con esta búsqueda.',
   'editor.slashHint': 'Flechas para navegar · Intro para insertar · Esc para cerrar',
 
+  'statusBar.articlesOne': '{count} artículo',
+  'statusBar.articlesOther': '{count} artículos',
+  'statusBar.storage': 'Guardado en este navegador',
+
+  'workspace.view': 'Vista de escritura',
+  'workspace.write': 'Escribir',
+  'workspace.preview': 'Vista previa',
+
   'slash.text.label': 'Texto',
   'slash.text.description': 'Párrafo simple',
   'slash.heading1.label': 'Encabezado 1',
@@ -268,11 +294,14 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
 
   'assets.title': 'Recursos',
   'assets.images': 'Imágenes',
+  'assets.countOne': '{count} imagen',
+  'assets.countOther': '{count} imágenes',
   'assets.expandPanel': 'Expandir el panel de imágenes',
   'assets.collapsePanel': 'Contraer el panel de imágenes',
+  'assets.closeSheet': 'Cerrar imágenes',
   'assets.emptyTitle': 'Aún no hay imágenes',
   'assets.emptyDescription':
-    'Suelta una imagen para crear una referencia que puedas insertar en el artículo.',
+    'Las imágenes que subas aparecerán aquí, listas para insertarlas en el artículo.',
   'assets.uploadLabel': 'Subir imágenes',
   'assets.uploading': 'Subiendo imágenes',
   'assets.dropHere': 'Suelta las imágenes aquí',

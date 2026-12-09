@@ -32,7 +32,7 @@ export const MarkdownImportDialog = forwardRef<
         event.preventDefault();
         on_cancel();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded border border-line bg-surface p-0 text-ink shadow-2xl"
     >
       <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
         <header className="border-b border-line px-6 py-4">

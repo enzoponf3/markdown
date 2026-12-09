@@ -28,11 +28,11 @@
   --canvas: #eeeeee;
   --surface: #ffffff;
   --surface-muted: hsl(0 0% 95%);
-  --line: hsl(0 0% 88%);
-  --line-strong: hsl(0 0% 78%);
+  --line: hsl(0 0% 82%);
+  --line-strong: hsl(0 0% 72%);
   --ink: #000000;
   --ink-muted: hsl(0 0% 32%);
-  --ink-subtle: hsl(0 0% 45%);
+  --ink-subtle: hsl(0 0% 42%);
   --primary: hsl(350 90% 42%);
   --primary-hover: hsl(350 90% 34%);
   --on-primary: #ffffff;
@@ -47,13 +47,13 @@
   --canvas: hsl(0 0% 3%);
   --surface: hsl(0 0% 7%);
   --surface-muted: hsl(0 0% 11%);
-  --line: hsl(0 0% 17%);
+  --line: hsl(0 0% 22%);
   --line-strong: hsl(0 0% 30%);
   --ink: #ffffff;
   --ink-muted: hsl(0 0% 72%);
   --ink-subtle: hsl(0 0% 58%);
-  --primary: hsl(350 90% 49%);
-  --primary-hover: hsl(350 90% 60%);
+  --primary: hsl(350 90% 46%);
+  --primary-hover: hsl(350 90% 40%);
   --on-primary: #ffffff;
   --danger: hsl(0 72% 66%);
   --code-surface: hsl(0 0% 12%);
@@ -140,7 +140,14 @@
   }
 
   .button-base {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22, 1, 0.36, 1)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+  }
+
+  @media (min-width: 64rem) {
+    .button-base {
+      min-height: 0;
+      min-width: 0;
+    }
   }
 
   .button-primary {
@@ -160,24 +167,46 @@
   }
 }
 
-.markdown-body {
-  @apply text-base text-ink;
+.editor-host:not(.show-line-numbers) .cm-gutters {
+  display: none;
 }
 
-.markdown-body > * + * {
-  @apply mt-4;
+.editor-host:not(.show-line-numbers) .cm-activeLine {
+  background-color: transparent;
+}
+
+@media (max-width: 47.999rem) {
+
+  .editor-host,
+  .editor-host>div,
+  .editor-host .cm-editor {
+    height: auto;
+  }
+
+  .editor-host .cm-editor .cm-scroller {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.markdown-body {
+  @apply text-lg leading-[1.7] text-ink;
+}
+
+.markdown-body>*+* {
+  @apply mt-5;
 }
 
 .markdown-body h1 {
-  @apply mt-8 mb-4 text-4xl font-semibold tracking-tight text-balance text-ink;
+  @apply mt-8 mb-4 text-[2.25rem] font-semibold leading-tight tracking-tight text-balance text-ink;
 }
 
 .markdown-body h2 {
-  @apply mt-8 mb-3 text-3xl font-semibold tracking-tight text-balance text-ink;
+  @apply mt-8 mb-3 text-[1.7rem] font-semibold leading-tight tracking-tight text-balance text-ink;
 }
 
 .markdown-body h3 {
-  @apply mt-6 mb-2 text-2xl font-semibold tracking-tight text-ink;
+  @apply mt-6 mb-2 text-[1.3rem] font-semibold leading-tight tracking-tight text-ink;
 }
 
 .markdown-body h4 {
@@ -185,7 +214,7 @@
 }
 
 .markdown-body p {
-  @apply text-base text-pretty;
+  @apply text-pretty;
 }
 
 .markdown-body a {
@@ -204,7 +233,7 @@
   @apply pl-1;
 }
 
-.markdown-body li + li {
+.markdown-body li+li {
   @apply mt-1;
 }
 
@@ -217,7 +246,7 @@
 }
 
 .markdown-body pre {
-  @apply overflow-x-auto rounded-xl bg-code-surface p-4 text-code-ink;
+  @apply overflow-x-auto rounded bg-code-surface p-4 text-code-ink;
 }
 
 .markdown-body pre code {
@@ -225,7 +254,7 @@
 }
 
 .markdown-body img {
-  @apply max-w-full rounded-xl border border-line;
+  @apply max-w-full rounded border border-line;
 }
 
 .markdown-body table {
@@ -251,4 +280,21 @@
 
 .markdown-body input[type="checkbox"] {
   @apply mr-2 align-middle accent-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .button-base,
+  .button-base:active {
+    transform: none !important;
+  }
 }

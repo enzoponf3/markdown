@@ -24,6 +24,7 @@ interface MarkdownEditorProps {
   value: string;
   on_change: (value: string) => void;
   slash_trigger?: string;
+  show_line_numbers?: boolean;
 }
 
 interface SlashMenuState {
@@ -34,9 +35,24 @@ interface SlashMenuState {
   position: { left: number; top: number };
 }
 
-const MARKDOWN_HIGHLIGHT_STYLE = HighlightStyle.define([
+export const DEFAULT_SHOW_LINE_NUMBERS = false;
+export const EDITOR_FONT_SIZE = '16px';
+export const EDITOR_LINE_HEIGHT = '1.7';
+export const EDITOR_MARKER_COLOR = 'var(--ink-subtle)';
+
+export const MARKDOWN_HIGHLIGHT_STYLE = HighlightStyle.define([
   { tag: tags.url, color: 'var(--primary)' },
   { tag: tags.atom, color: 'var(--primary)' },
+  { tag: tags.processingInstruction, color: EDITOR_MARKER_COLOR },
+  { tag: tags.contentSeparator, color: EDITOR_MARKER_COLOR },
+  { tag: tags.comment, color: EDITOR_MARKER_COLOR },
+  { tag: tags.heading1, fontSize: '1.5em', fontWeight: '700', lineHeight: '1.3' },
+  { tag: tags.heading2, fontSize: '1.3em', fontWeight: '650', lineHeight: '1.35' },
+  { tag: tags.heading3, fontSize: '1.15em', fontWeight: '650' },
+  { tag: tags.strong, fontWeight: '700' },
+  { tag: tags.emphasis, fontStyle: 'italic' },
+  { tag: tags.monospace, fontFamily: 'var(--font-mono)' },
+  { tag: tags.quote, color: 'var(--ink-muted)' },
 ]);
 
 const EDITOR_THEME = EditorView.theme({
@@ -50,9 +66,9 @@ const EDITOR_THEME = EditorView.theme({
     outline: 'none',
   },
   '.cm-scroller': {
-    fontFamily: 'var(--font-mono), ui-monospace, monospace',
-    fontSize: '14px',
-    lineHeight: '1.7',
+    fontFamily: 'var(--font-sans), ui-sans-serif, system-ui, sans-serif',
+    fontSize: EDITOR_FONT_SIZE,
+    lineHeight: EDITOR_LINE_HEIGHT,
   },
   '.cm-content': {
     padding: '16px 0',
@@ -83,7 +99,15 @@ const EDITOR_THEME = EditorView.theme({
 });
 
 export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorProps>(
-  function MarkdownEditor({ value, on_change, slash_trigger = DEFAULT_SLASH_TRIGGER }, ref) {
+  function MarkdownEditor(
+    {
+      value,
+      on_change,
+      slash_trigger = DEFAULT_SLASH_TRIGGER,
+      show_line_numbers = DEFAULT_SHOW_LINE_NUMBERS,
+    },
+    ref,
+  ) {
     const { language } = useLanguage();
     const host_ref = useRef<HTMLDivElement>(null);
     const view_ref = useRef<EditorView | null>(null);
@@ -334,7 +358,10 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
     );
 
     return (
-      <div className="relative h-full min-h-0">
+      <div
+        className={`editor-host relative h-full min-h-0${show_line_numbers ? 'show-line-numbers' : ''
+          }`}
+      >
         <div ref={host_ref} className="h-full min-h-0" />
 
         {slash_menu ? (
