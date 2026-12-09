@@ -140,7 +140,8 @@
   }
 
   .button-base {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300 ease-[cubic-bezier(0.22, 1, 0.36, 1)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (min-width: 64rem) {

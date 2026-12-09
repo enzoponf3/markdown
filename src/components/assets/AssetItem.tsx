@@ -15,16 +15,16 @@ export function AssetItem({ asset, on_insert, on_copy, on_delete }: AssetItemPro
   const { t } = useLanguage();
 
   return (
-    <article className="flex flex-col gap-3 rounded border border-line p-3">
+    <article className="flex flex-col gap-3 border border-line p-3">
       <div className="flex items-start gap-3">
         {object_url ? (
           <img
             src={object_url}
             alt={asset.name}
-            className="size-16 shrink-0 rounded object-cover"
+            className="size-16 shrink-0 object-cover"
           />
         ) : (
-          <div className="size-16 shrink-0 animate-pulse rounded " aria-hidden="true" />
+          <div className="size-16 shrink-0 animate-pulse " aria-hidden="true" />
         )}
         <div className="min-w-0">
           <p className="title-4 truncate text-ink" title={asset.name}>
