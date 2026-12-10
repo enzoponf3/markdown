@@ -53,13 +53,14 @@ describe('workspace header', () => {
     expect(html).not.toContain('Saved at');
   });
 
-  it('mounts articles and help as header controls instead of floating buttons', () => {
+  it('mounts articles and help in the desktop header without floating buttons', () => {
     const html = render_toolbar();
+    const desktop = html.slice(0, html.indexOf('</header>') + '</header>'.length);
 
-    expect(html).toContain('aria-label="Manage articles"');
-    expect(html).toContain('aria-label="Open Markdown help"');
-    expect(html).not.toContain('fixed');
-    expect(html).not.toContain('rounded-full');
+    expect(desktop).toContain('aria-label="Manage articles"');
+    expect(desktop).toContain('aria-label="Open Markdown help"');
+    expect(desktop).not.toContain('fixed');
+    expect(desktop).not.toContain('rounded-full');
   });
 
   it('gives every header control the shared touch-target class', () => {
@@ -77,5 +78,13 @@ describe('workspace header', () => {
     const html = render_toolbar();
 
     expect(html.match(/<h1/g) ?? []).toHaveLength(1);
+  });
+
+  it('renders the Peaf brand mark without a coloured letter tile', () => {
+    const html = render_toolbar();
+
+    expect(html).toContain('Peaf');
+    expect(html).not.toContain('>M<');
+    expect(html).not.toContain('bg-primary text-sm font-semibold text-on-primary');
   });
 });

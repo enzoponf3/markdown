@@ -8,7 +8,7 @@ import { read_shared_markdown_safely } from '../services/url-sharing.service';
 import { useWorkspaceStore } from '../store/workspace-store';
 import type { Article } from '../types/article';
 import type { Asset } from '../types/asset';
-import { SAMPLE_MARKDOWN } from './sample-markdown';
+import { get_sample_markdown } from './sample-markdown';
 
 interface LoadedWorkspace {
   article: Article;
@@ -44,7 +44,7 @@ function load_workspace() {
         articles[0] ??
         (await create_article({
           title: translate(language, 'app.firstArticleTitle'),
-          content: SAMPLE_MARKDOWN,
+          content: get_sample_markdown(language),
         }));
     }
 
@@ -80,22 +80,18 @@ export function App() {
         set_assets(assets);
         set_notice(load_notice);
       })
-      .catch((cause: unknown) => {
+      .catch(() => {
         if (cancelled) {
           return;
         }
 
-        set_error(
-          cause instanceof Error
-            ? cause.message
-            : t('errors.workspaceLoad'),
-        );
+        set_error(t('errors.workspaceLoad'));
       });
 
     return () => {
       cancelled = true;
     };
-  }, [set_article, set_assets]);
+  }, [set_article, set_assets, t]);
 
   if (error) {
     return <ErrorScreen message={error} />;
@@ -108,38 +104,81 @@ export function App() {
   return <Workspace initial_notice={notice} />;
 }
 
-function LoadingScreen() {
+export function LoadingScreen() {
   const { t } = useLanguage();
 
   return (
-    <main
-      className="min-h-dvh bg-canvas p-4"
+    <div
+      className="flex min-h-dvh flex-col bg-canvas text-ink md:h-dvh md:overflow-hidden"
       aria-busy="true"
       aria-label={t('app.loadingWorkspace')}
     >
-      <div className="mx-auto grid max-w-[1600px] gap-4 lg:grid-cols-[17.5rem_minmax(0,1fr)_minmax(0,1fr)]">
-        {['assets', 'editor', 'preview'].map((panel) => (
-          <div
-            key={panel}
-            className="h-[60vh] animate-pulse border border-line"
-          />
-        ))}
-      </div>
-    </main>
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3">
+          <div className="h-7 w-40 animate-pulse bg-surface-muted" />
+          <div className="hidden gap-2 md:flex">
+            <div className="h-9 w-24 animate-pulse bg-surface-muted" />
+            <div className="h-9 w-24 animate-pulse bg-surface-muted" />
+            <div className="h-9 w-24 animate-pulse bg-surface-muted" />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto grid w-full max-w-[1600px] min-h-0 flex-1 px-4 lg:grid-cols-[3.5rem_minmax(0,1.15fr)_minmax(0,1fr)]">
+        <aside className="hidden min-h-0 flex-col items-center gap-3 border-r border-line py-3 lg:flex">
+          <div className="size-8 animate-pulse bg-surface-muted" />
+          <div className="h-16 w-4 animate-pulse bg-surface-muted" />
+        </aside>
+
+        <section className="flex min-h-0 flex-col border-x border-line bg-surface">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <div className="h-5 w-20 animate-pulse bg-surface-muted" />
+            <div className="h-5 w-16 animate-pulse bg-surface-muted" />
+          </div>
+          <div className="flex flex-1 flex-col gap-3 p-5">
+            <div className="h-6 w-2/3 animate-pulse bg-surface-muted" />
+            <div className="h-4 w-full animate-pulse bg-surface-muted" />
+            <div className="h-4 w-5/6 animate-pulse bg-surface-muted" />
+            <div className="h-4 w-4/5 animate-pulse bg-surface-muted" />
+          </div>
+        </section>
+
+        <section className="hidden min-h-0 overflow-hidden border-l border-line bg-canvas p-6 lg:block">
+          <div className="mx-auto max-w-[68ch] bg-surface px-8 py-8 shadow-sm">
+            <div className="h-8 w-3/4 animate-pulse bg-surface-muted" />
+            <div className="mt-6 h-4 w-full animate-pulse bg-surface-muted" />
+            <div className="mt-3 h-4 w-5/6 animate-pulse bg-surface-muted" />
+            <div className="mt-3 h-4 w-2/3 animate-pulse bg-surface-muted" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="shrink-0 border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-2">
+          <div className="h-4 w-48 animate-pulse bg-surface-muted" />
+          <div className="h-4 w-32 animate-pulse bg-surface-muted" />
+        </div>
+      </footer>
+    </div>
   );
 }
 
-function ErrorScreen({ message }: { message: string }) {
+export function ErrorScreen({ message }: { message?: string }) {
   const { t } = useLanguage();
 
   return (
     <main className="grid min-h-dvh place-items-center bg-canvas px-4">
-      <div className="w-full max-w-lg rounded border border-line bg-surface p-8">
+      <div
+        role="alert"
+        className="w-full max-w-lg border border-line bg-surface p-8"
+      >
         <p className="caption-4 uppercase tracking-widest text-ink-subtle">
           {t('errors.workspaceCaption')}
         </p>
         <h1 className="heading-4 mt-3 text-ink">{t('errors.workspaceTitle')}</h1>
-        <p className="body-3 mt-3 text-ink-muted">{message}</p>
+        <p className="body-3 mt-3 text-ink-muted">
+          {message ?? t('errors.workspaceLoad')}
+        </p>
         <button
           type="button"
           className="button-base button-primary mt-6"

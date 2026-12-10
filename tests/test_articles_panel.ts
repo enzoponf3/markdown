@@ -48,6 +48,7 @@ function render_dialog(
       is_loading: options.is_loading ?? false,
       error: options.error ?? null,
       on_open: noop,
+      on_delete: noop,
       on_close: noop,
     }),
   );
@@ -108,6 +109,14 @@ describe('articles dialog', () => {
     const html = render_dialog([]);
 
     expect(html).toContain('No articles have been saved yet.');
+  });
+
+  it('renders a labelled delete button for each article item', () => {
+    const html = render_dialog([older, newer], { current_article_id: 'newer' });
+
+    expect(html).toContain('aria-label="Delete Newer article"');
+    expect(html).toContain('aria-label="Delete Older article"');
+    expect(html.match(/>Delete</g) ?? []).toHaveLength(2);
   });
 });
 

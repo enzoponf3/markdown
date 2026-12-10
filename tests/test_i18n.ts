@@ -265,4 +265,30 @@ describe('spanish interface', () => {
       ),
     ).toEqual(['image']);
   });
+
+  it('ships localized first-run copy in English and Spanish without scaffold wording', () => {
+    const en_title = translate('en', 'app.firstArticleTitle');
+    const es_title = translate('es', 'app.firstArticleTitle');
+    const en_body = translate('en', 'app.firstArticleContent');
+    const es_body = translate('es', 'app.firstArticleContent');
+
+    expect(en_title).toContain('Peaf');
+    expect(es_title).toContain('Peaf');
+
+    for (const copy of [en_body, es_body]) {
+      expect(copy).toContain('Peaf');
+      expect(copy).toContain('# ');
+      expect(copy).toContain('## ');
+      expect(copy).toContain('- ');
+      expect(copy).toContain('> ');
+      expect(copy).toContain('| ');
+      expect(copy).toContain('```ts');
+      expect(copy).not.toMatch(/scaffold|placeholder|sample note|Add your own article/i);
+    }
+
+    expect(en_body).toContain('this browser');
+    expect(en_body).toContain('No account');
+    expect(es_body).toContain('este navegador');
+    expect(es_body).toContain('Sin cuenta');
+  });
 });

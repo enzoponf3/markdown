@@ -90,8 +90,8 @@ describe('workspace hierarchy', () => {
     );
     const section = html.slice(0, html.indexOf('</section>'));
 
-    expect(section).toContain('rounded bg-canvas');
-    expect(section).not.toContain('border-line');
-    expect(html).toContain('markdown-body mx-auto max-w-[68ch] rounded bg-surface');
+    expect(section).toContain('bg-canvas');
+    expect(section).not.toContain('border border-line');
+    expect(html).toContain('markdown-body mx-auto max-w-[68ch] bg-surface');
   });
 });

@@ -484,3 +484,124 @@ Measured in Chrome (fresh profile, light and dark):
 - Added `tests/test_mobile_shell.ts` covering the app bar, overflow contents,
   touch targets, sheet, tabs and the single-scroll rules.
 - `npm test`: 31 files / 208 tests passing. `npm run build`: exit 0.
+
+
+## 2026-12-09 - P2 polish: features 28-31
+
+- Status: done (all four P2 tasks).
+
+### Task 28 - brand identity
+
+- Documented the **Peaf** brand identity, `PeafMark` botanical/nib SVG, and
+  pine-green vs. crimson-danger light/dark palette in `docs/brand-identity.md`.
+- Updated `src/styles/globals.css`: light `--primary: #0f6b50` (6.48:1 on
+  `#ffffff`), `--primary-hover: #0b533e`, `--danger: #b91c1c`; dark
+  `--primary: #127456` (5.74:1 on `#ffffff`), `--primary-hover: #0e5e45`,
+  `--danger: #f87171`.
+- Replaced the coloured square/letter `'M'` tile in `Toolbar.tsx` and
+  `MobileToolbar.tsx` with the unboxed `PeafMark` SVG (`src/components/icons.tsx`),
+  and updated `public/favicon.svg` and `index.html`.
+- Updated `tests/test_theme.ts` and `tests/test_toolbar.ts`; `tests/test_tokens.ts`
+  contrast checks pass.
+
+### Task 29 - first-run copy
+
+- Replaced the scaffold sample in `src/app/sample-markdown.ts` and
+  `src/services/i18n.service.ts` (`app.firstArticleTitle`,
+  `app.firstArticleContent`) with localized English and Spanish Peaf starter
+  documents explaining local-first IndexedDB storage (browser, no account) and
+  demonstrating headings, lists, a quote, a table, and a code block.
+- Updated `src/app/App.tsx` to load the localized starter document via
+  `get_sample_markdown(language)`.
+- Added first-run copy tests in `tests/test_i18n.ts`.
+
+### Task 30 - state screens
+
+- Updated `LoadingScreen` in `src/app/App.tsx` to mirror the shell geometry
+  (header, `3.5rem` assets rail, `1.15fr` editor, `1fr` paper preview on
+  canvas, and footer status bar) with `aria-busy="true"`.
+- Updated `ErrorScreen` and `load_workspace` error handling in `src/app/App.tsx`
+  to show `role="alert"`, a plain-language failure message, and one reload
+  button without exposing raw error messages or stacks.
+- Added `editor.emptyPlaceholder` in English and Spanish (`MarkdownEditor.tsx`
+  using CodeMirror `placeholder`).
+- Added `tests/test_state_screens.ts`.
+
+### Task 31 - motion polish
+
+- Updated `.button-base` in `src/styles/globals.css` to 150ms hover transitions
+  and 100ms `active:scale-[0.98]` press feedback while preserving focus rings.
+- Added `.interactive-card` in `src/styles/globals.css` with 150ms transitions
+  and a 2px hover lift (`hover:-translate-y-0.5`), applied to article rows
+  (`ArticlesDialog.tsx`), asset cards (`AssetItem.tsx`), and the asset
+  uploader (`AssetUploader.tsx`).
+- Extended the `@media (prefers-reduced-motion: reduce)` guard to disable
+  `.interactive-card` transforms as well.
+- Added motion-polish assertions to `tests/test_tokens.ts`.
+- `npm test`: 32 files / 214 tests passing. `npm run build`: exit 0.
+
+## 2026-12-09 - P2 polish: feature 32
+
+- Status: done.
+
+### Task 32 - mobile bottom island
+
+- `MobileToolbar.tsx`: the top app bar now carries only the Peaf mark and the
+  editable title. Save-error and status messages stay as text; the retry action
+  moved into the More menu.
+- Added a fixed bottom capsule (`nav`, `fixed inset-x-0`, `w-fit`, `mx-auto`,
+  `rounded-full`) holding Articles, Share link, New article and More, each with
+  a 44 px touch target and an accessible name.
+- The More menu is `fixed` at `right-4` above the island
+  (`bottom-[calc(6rem_+_env(safe-area-inset-bottom))]`), starts hidden, keeps
+  Escape and outside-pointer closing, and uses `rounded-none` buttons
+  throughout (Assets, Export PDF, Retry save, English/Español, theme, help).
+- `Workspace.tsx`: added `max-md:pb-28` so the floating island never clips the
+  status bar or editor content.
+- Added `LinkIcon` and `PlusIcon` to the shared SVG set, plus
+  `toolbar.mobileDock` in English and Spanish.
+- Rewrote `tests/test_mobile_shell.ts` for the new app bar, island, menu
+  anchoring and squared buttons; scoped `tests/test_toolbar.ts` floating-button
+  assertions to the desktop header.
+- `npm test`: 32 files / 222 tests passing. `npm run build`: exit 0.
+
+
+## 2026-12-09 - P2 polish: feature 34
+
+- Status: done.
+
+### Task 34 - IBM Plex typography
+
+- Replaced `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`
+  with `@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-serif` and
+  `@fontsource/ibm-plex-mono` (`package.json` / lockfile).
+- `src/app/main.tsx` imports Plex Sans 400/400i/500/600/700, Plex Serif
+  400/400i/600 and Plex Mono 400.
+- `src/styles/globals.css`: `@theme` now exposes `--font-sans` (IBM Plex Sans),
+  `--font-serif` (IBM Plex Serif) and `--font-mono` (IBM Plex Mono).
+  `.markdown-body` renders in `font-serif`; `.markdown-body pre` and
+  `.markdown-body code` stay `font-mono`. The workspace and CodeMirror keep
+  `--font-sans` (editor already read the token).
+- Documented the decision, role split and imported weights in
+  `docs/brand-identity.md`.
+- Added `tests/test_typography.ts` covering packages, imports, tokens, the
+  serif preview / mono code split and the brand note.
+- `npm test`: 33 files / 227 tests passing. `npm run build`: exit 0.
+  `init.sh` (run with Git Bash) reports all checks passed.
+
+
+## 2026-12-09 - follow-up: mobile status bar pinned
+
+- Extracted the mobile action island and More menu from `MobileToolbar.tsx`
+  into `src/components/workspace/MobileDock.tsx`; the top bar is now only the
+  brand mark and title.
+- `Workspace.tsx` wraps `MobileDock` and `StatusBar` in a
+  `max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40` flex column, so
+  the status bar stays pinned to the bottom while the page scrolls and the
+  island floats above it.
+- The island is no longer `fixed`; the More menu is `absolute bottom-full
+  right-4` inside the dock row, keeping the bottom-right thumb reach.
+- Added `max-md:pb-40` clearance and the safe-area bottom inset on the status
+  bar. Updated `tests/test_mobile_shell.ts`; `npm test`: 33 files / 228 tests
+  passing; `npm run build`: exit 0.
+

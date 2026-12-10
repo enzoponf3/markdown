@@ -22,6 +22,7 @@ import { SlashTriggerButton } from '../editor/SlashTriggerButton';
 import { DocumentPreview } from '../preview/DocumentPreview';
 import { AssetsSheet } from './AssetsSheet';
 import { MarkdownFileDropZone } from './MarkdownFileDropZone';
+import { MobileDock } from './MobileDock';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 
@@ -150,7 +151,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas text-ink md:h-dvh md:overflow-hidden">
+    <div className="flex min-h-dvh flex-col bg-canvas text-ink max-md:pb-40 md:h-dvh md:overflow-hidden">
       <Toolbar
         title={title}
         on_title_change={set_title}
@@ -161,7 +162,6 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         is_exporting={is_exporting}
         on_retry_save={retry_save}
         status_message={status_message}
-        on_open_assets={() => set_assets_sheet_open(true)}
       />
 
       <main
@@ -218,7 +218,7 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
             role="tabpanel"
             aria-labelledby="write-tab"
             className={`min-w-0 bg-transparent ${tablet_view === 'write' ? 'block' : 'hidden'
-              } md:flex-1 ${tablet_view === 'write' ? 'md:flex' : 'md:hidden'
+              } md:min-h-0 md:flex-1 md:flex-col ${tablet_view === 'write' ? 'md:flex' : 'md:hidden'
               } lg:block`}
           >
             <section className="flex min-w-0 flex-col overflow-hidden border-line max-md:h-auto max-md:min-h-[60vh] max-md:overflow-visible md:h-full md:min-h-0 md:max-lg:rounded-none md:max-lg:border-0 lg:h-full">
@@ -245,13 +245,13 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
             role="tabpanel"
             aria-labelledby="preview-tab"
             className={`min-w-0 ${tablet_view === 'preview' ? 'block' : 'hidden'
-              } md:h-auto md:flex-1 ${tablet_view === 'preview' ? 'md:flex' : 'md:hidden'
+              } md:min-h-0 md:flex-1 md:flex-col ${tablet_view === 'preview' ? 'md:flex' : 'md:hidden'
               } lg:block`}
           >
             <DocumentPreview
               content={content}
               preview_ref={preview_ref}
-              className="md:max-lg:rounded-none"
+              className="md:max-lg:rounded-none md:max-lg:border-l-0"
             />
           </div>
         </section>
@@ -263,13 +263,25 @@ export function Workspace({ initial_notice = null }: { initial_notice?: string |
         on_insert={handle_insert_asset}
       />
 
-      <StatusBar
-        is_saving={is_saving}
-        saved_at={saved_at}
-        word_count={word_count}
-        article_count={article_count}
-        asset_count={assets.length}
-      />
+      <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:flex max-md:flex-col">
+        <MobileDock
+          save_error={save_error}
+          on_new_article={handle_new_article}
+          on_share={handle_share}
+          on_export={handle_export}
+          is_exporting={is_exporting}
+          on_retry_save={retry_save}
+          on_open_assets={() => set_assets_sheet_open(true)}
+        />
+
+        <StatusBar
+          is_saving={is_saving}
+          saved_at={saved_at}
+          word_count={word_count}
+          article_count={article_count}
+          asset_count={assets.length}
+        />
+      </div>
 
       <MarkdownFileDropZone on_status={set_status_message} />
     </div >

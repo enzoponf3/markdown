@@ -13,6 +13,7 @@ interface ArticlesDialogProps {
   is_loading: boolean;
   error: string | null;
   on_open: (article: Article) => void;
+  on_delete?: (article: Article) => void;
   on_close: () => void;
 }
 
@@ -24,6 +25,7 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
       is_loading,
       error,
       on_open,
+      on_delete,
       on_close,
     },
     ref,
@@ -93,8 +95,17 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
                     { count: summary.word_count },
                   );
 
+                  const display_title =
+                    summary.title.trim() || t('toolbar.untitledArticle');
+
                   return (
-                    <li key={summary.id}>
+                    <li
+                      key={summary.id}
+                      className={`interactive-card flex flex-col sm:flex-row items-center gap-2 rounded-none border p-3 ${is_current
+                        ? 'border-primary bg-surface-muted'
+                        : 'border-line hover:border-primary hover:bg-surface-muted'
+                        }`}
+                    >
                       <button
                         type="button"
                         aria-current={is_current ? 'true' : undefined}
@@ -107,18 +118,14 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
                             on_open(article);
                           }
                         }}
-                        className={`flex w-full items-center gap-3 rounded-none border p-3 text-left transition-colors duration-150 ${is_current
-                          ? 'border-primary bg-surface-muted'
-                          : 'border-line hover:border-primary hover:bg-surface-muted'
-                          }`}
+                        className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <span className="grid size-8 shrink-0 place-items-center rounded-none bg-surface-muted text-sm font-semibold text-ink-muted">
                           {summary.number}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                           <span className="truncate font-medium text-ink">
-                            {summary.title.trim() ||
-                              t('toolbar.untitledArticle')}
+                            {display_title}
                           </span>
                           <span className="caption-2 flex flex-wrap items-center gap-x-2 text-ink-subtle">
                             <span>{word_count_label}</span>
@@ -139,6 +146,26 @@ export const ArticlesDialog = forwardRef<HTMLDialogElement, ArticlesDialogProps>
                           </span>
                         ) : null}
                       </button>
+
+                      {on_delete ? (
+                        <button
+                          type="button"
+                          className="button-base button-ghost shrink-0 rounded-none text-danger hover:bg-danger/10 focus-visible:outline-danger"
+                          aria-label={t('articles.deleteNamed', { title: display_title })}
+                          title={t('articles.delete')}
+                          onClick={() => {
+                            const article = articles.find(
+                              (candidate) => candidate.id === summary.id,
+                            );
+
+                            if (article) {
+                              on_delete(article);
+                            }
+                          }}
+                        >
+                          {t('articles.delete')}
+                        </button>
+                      ) : null}
                     </li>
                   );
                 })}

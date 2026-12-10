@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
 @theme inline {
@@ -140,7 +141,12 @@
   }
 
   .button-base {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] active:duration-100;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interactive-card {
+    @apply transition-[transform,color,background-color,border-color,box-shadow] duration-150 hover:-translate-y-0.5 active:translate-y-0;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -191,10 +197,10 @@
 }
 
 .markdown-body {
-  @apply text-lg leading-[1.7] text-ink;
+  @apply font-serif text-lg leading-[1.7] text-ink;
 }
 
-.markdown-body>*+* {
+.markdown-body > * + * {
   @apply mt-5;
 }
 
@@ -247,7 +253,7 @@
 }
 
 .markdown-body pre {
-  @apply overflow-x-auto rounded bg-code-surface p-4 text-code-ink;
+  @apply overflow-x-auto rounded bg-code-surface p-4 font-mono text-code-ink;
 }
 
 .markdown-body pre code {
@@ -296,6 +302,12 @@
 
   .button-base,
   .button-base:active {
+    transform: none !important;
+  }
+
+  .interactive-card,
+  .interactive-card:hover,
+  .interactive-card:active {
     transform: none !important;
   }
 }

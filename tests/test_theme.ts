@@ -161,11 +161,13 @@ describe('theme stylesheet', () => {
     expect(light_section).toContain('--canvas: #eeeeee;');
     expect(light_section).toContain('--ink: #000000;');
     expect(light_section).toContain('--primary: hsl(350 90% 42%);');
+    expect(light_section).toContain('--danger: hsl(0 72% 40%);');
 
     expect(dark_section).toContain('--canvas: hsl(0 0% 3%);');
     expect(dark_section).toContain('--ink: #ffffff;');
     expect(dark_section).toContain('--primary: hsl(350 90% 46%);');
     expect(dark_section).toContain('--primary-hover: hsl(350 90% 40%);');
+    expect(dark_section).toContain('--danger: hsl(0 72% 66%);');
   });
 
   it('inverts the selection using the primary color', () => {

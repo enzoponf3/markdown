@@ -129,5 +129,17 @@ describe('control and motion guards', () => {
     expect(css).toMatch(
       /\.button-base,\s*\n\s*\.button-base:active\s*\{\s*transform: none !important;/,
     );
+    expect(css).toMatch(
+      /\.interactive-card,\s*\n\s*\.interactive-card:hover,\s*\n\s*\.interactive-card:active\s*\{\s*transform: none !important;/,
+    );
+  });
+
+  it('uses 150ms hover transitions, 0.98 press feedback, and 2px card lift', () => {
+    expect(css).toMatch(/\.button-base\s*\{[^}]*duration-150/);
+    expect(css).toMatch(/\.button-base\s*\{[^}]*active:scale-\[0\.98\]/);
+    expect(css).toMatch(/\.button-base\s*\{[^}]*active:duration-100/);
+    expect(css).toMatch(/\.button-base\s*\{[^}]*focus-visible:outline-2/);
+    expect(css).toMatch(/\.interactive-card\s*\{[^}]*duration-150/);
+    expect(css).toMatch(/\.interactive-card\s*\{[^}]*hover:-translate-y-0\.5/);
   });
 });

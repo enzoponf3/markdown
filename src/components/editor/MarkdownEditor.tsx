@@ -2,7 +2,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { Prec } from '@codemirror/state';
-import { EditorView } from '@codemirror/view';
+import { EditorView, placeholder } from '@codemirror/view';
 import { basicSetup } from 'codemirror';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -108,7 +108,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
     },
     ref,
   ) {
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
     const host_ref = useRef<HTMLDivElement>(null);
     const view_ref = useRef<EditorView | null>(null);
     const on_change_ref = useRef(on_change);
@@ -248,6 +248,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorHandle, MarkdownEditorPro
           basicSetup,
           markdown({ base: markdownLanguage }),
           syntaxHighlighting(MARKDOWN_HIGHLIGHT_STYLE),
+          placeholder(t('editor.emptyPlaceholder')),
           EditorView.lineWrapping,
           EDITOR_THEME,
           EditorView.updateListener.of((update) => {

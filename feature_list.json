@@ -416,7 +416,7 @@
                 "The contrast thresholds from task 17 still pass",
                 "Verified at 1440 and 390 in light and dark"
             ],
-            "status": "pending"
+            "status": "done"
         },
         {
             "id": 29,
@@ -431,7 +431,7 @@
                 "English and Spanish versions are both updated",
                 "Tests cover the i18n keys used by the first-run state"
             ],
-            "status": "pending"
+            "status": "done"
         },
         {
             "id": 30,
@@ -445,7 +445,7 @@
                 "Empty states for assets, articles and the editor use one message each and no duplicated instruction",
                 "All states verified at 390 and 1440 in light and dark"
             ],
-            "status": "pending"
+            "status": "done"
         },
         {
             "id": 31,
@@ -460,7 +460,55 @@
                 "The reduced-motion guard from task 22 still disables all of it",
                 "Verified with the pointer at 1440; keyboard focus rings are unchanged"
             ],
-            "status": "pending"
+            "status": "done"
+        },
+        {
+            "id": 32,
+            "name": "mobile-bottom-island",
+            "title": "Move mobile toolbar actions into a bottom dynamic-island bar and bottom-right overflow menu",
+            "priority": "P2",
+            "description": "On mobile (< 768 px), move the action buttons out of the top app bar into a floating dynamic-island dock at the bottom of the screen, keeping only the brand mark and article title in the top bar. The island holds Articles, Share link, New article, and a More menu trigger. Opening More reveals the remaining options (Assets, Export PDF, Theme, Language, Help) in a bottom-anchored menu biased toward the bottom-right for thumb reachability, with squared buttons. Files: src/components/workspace/MobileToolbar.tsx, src/components/workspace/Workspace.tsx, tests/test_mobile_shell.ts.",
+            "acceptance": [
+                "Below 768 px, the top bar contains only the brand mark and editable title; action buttons live in a bottom dynamic-island dock",
+                "The bottom island is styled as a floating capsule/island centered near the bottom edge with safe clearance so it does not trap or clip content",
+                "The island displays four primary controls: Articles, Share link, New article, and a More options menu trigger, each at least 44x44 CSS px",
+                "Opening the More menu opens a bottom-anchored menu with items aligned/positioned toward the bottom-right of the screen for thumb reachability, and closes on Escape or outside click",
+                "All action buttons inside the More menu use squared corners (rounded-none / square geometry)",
+                "Above 768 px (tablet and desktop), the existing Toolbar layout is unchanged",
+                "tests/test_mobile_shell.ts covers the bottom island controls, bottom-right overflow menu, and squared menu buttons; npm test and npm run build exit 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 33,
+            "name": "articles-delete",
+            "title": "Add a delete button on each item in the articles list",
+            "priority": "P2",
+            "description": "Add a per-item delete button in the Articles dialog so users can remove saved articles from IndexedDB directly from the list. Deleting the active article switches to a remaining article or creates a fresh blank article. Files: src/components/workspace/ArticlesDialog.tsx, src/components/workspace/ArticlesButton.tsx, src/services/i18n.service.ts, tests/test_articles_panel.ts.",
+            "acceptance": [
+                "Each article row in ArticlesDialog renders a labelled Delete button alongside the open action",
+                "Clicking Delete removes the article from IndexedDB and updates the list",
+                "Deleting the currently active article switches to another stored article or creates a fresh untitled article",
+                "English and Spanish labels and error messages are provided",
+                "tests/test_articles_panel.ts covers the per-item delete button; npm test and npm run build exit 0"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 34,
+            "name": "ibm-plex-typography",
+            "title": "Adopt the IBM Plex font family across UI, preview, and code",
+            "priority": "P2",
+            "description": "Replace Geist and Geist Mono with the unified IBM Plex font family: IBM Plex Sans for the workspace UI and Markdown editor, IBM Plex Serif for the paper preview (.markdown-body), and IBM Plex Mono for inline code, code blocks, and monospace tokens. Install @fontsource/ibm-plex-sans, @fontsource/ibm-plex-serif, and @fontsource/ibm-plex-mono (removing unused Geist font packages if replaced), import the needed weights, and update @theme font tokens in src/styles/globals.css and docs/brand-identity.md. Files: package.json, src/app/main.tsx, src/styles/globals.css, docs/brand-identity.md.",
+            "acceptance": [
+                "package.json includes @fontsource/ibm-plex-sans, @fontsource/ibm-plex-serif, and @fontsource/ibm-plex-mono with the required weights imported",
+                "@theme in src/styles/globals.css defines --font-sans (IBM Plex Sans), --font-serif (IBM Plex Serif), and --font-mono (IBM Plex Mono)",
+                "The workspace UI and CodeMirror editor use --font-sans; .markdown-body uses --font-serif while keeping code/pre in --font-mono",
+                "Preview typography requirements (60-75ch measure, >= 17px body, >= 1.6 line-height, >= 1.3 heading steps) and PDF export continue to pass",
+                "docs/brand-identity.md documents the IBM Plex typography decision",
+                "npm test and npm run build exit 0"
+            ],
+            "status": "done"
         }
     ]
 }

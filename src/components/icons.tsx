@@ -6,6 +6,20 @@ function icon_class(className: string | undefined, fallback: string): string {
   return className ?? fallback;
 }
 
+export function PeafMark({ className }: IconProps = {}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={icon_class(className, 'size-6')}
+      aria-hidden="true"
+    >
+      <path d="M4.088 3.25a.75.75 0 0 0-.75.643a9 9 0 0 0-.088 1.24c0 4.548 3.524 8.27 8 8.647V20a.75.75 0 0 0 1.5 0v-6.22c4.476-.377 8-4.1 8-8.648q0-.63-.089-1.24a.75.75 0 0 0-.75-.642A8.76 8.76 0 0 0 12 8.407A8.76 8.76 0 0 0 4.088 3.25" />
+    </svg>
+  );
+}
+
 export function ArticlesIcon({ className }: IconProps = {}) {
   return (
     <svg
@@ -192,6 +206,41 @@ export function SlashIcon({ className }: IconProps = {}) {
       aria-hidden="true"
     >
       <path d="M14.5 4 9.5 20" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ className }: IconProps = {}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={icon_class(className, 'size-5')}
+      aria-hidden="true"
+    >
+      <path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7" />
+      <path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className }: IconProps = {}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={icon_class(className, 'size-5')}
+      aria-hidden="true"
+    >
+      <path d="M12 5v14M5 12h14" />
     </svg>
   );
 }

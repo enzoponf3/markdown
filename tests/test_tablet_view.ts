@@ -59,4 +59,11 @@ describe('tablet write and preview switch', () => {
       expect(tab).toContain('tabindex=');
     }
   });
+
+  it('constrains both tabpanels with md:min-h-0 so editor and preview scroll in mid viewports', () => {
+    const html = render_workspace();
+
+    expect(html).toMatch(/id="write-panel"[^>]*md:min-h-0 md:flex-1 md:flex-col/);
+    expect(html).toMatch(/id="preview-panel"[^>]*md:min-h-0 md:flex-1 md:flex-col/);
+  });
 });

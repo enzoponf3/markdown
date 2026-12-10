@@ -15,7 +15,7 @@ export function AssetItem({ asset, on_insert, on_copy, on_delete }: AssetItemPro
   const { t } = useLanguage();
 
   return (
-    <article className="flex flex-col gap-3 border border-line p-3">
+    <article className="interactive-card flex flex-col gap-3 border border-line p-3">
       <div className="flex items-start gap-3">
         {object_url ? (
           <img

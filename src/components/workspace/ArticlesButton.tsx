@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { list_articles } from '../../db/articles';
+import { create_article, delete_article, list_articles } from '../../db/articles';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useWorkspaceStore } from '../../store/workspace-store';
 import type { Article } from '../../types/article';
@@ -62,6 +62,33 @@ export function ArticlesButton({ show_label = false }: ArticlesButtonProps = {})
     set_open(false);
   }
 
+  async function handle_delete_article(article: Article) {
+    set_error(null);
+
+    try {
+      await delete_article(article.id);
+      const remaining = articles.filter((candidate) => candidate.id !== article.id);
+
+      if (article.id === article_id) {
+        if (remaining.length > 0) {
+          set_article(remaining[0]);
+          set_articles(remaining);
+        } else {
+          const created = await create_article({
+            title: t('toolbar.untitledArticle'),
+            content: '',
+          });
+          set_article(created);
+          set_articles([created]);
+        }
+      } else {
+        set_articles(remaining);
+      }
+    } catch {
+      set_error(t('articles.deleteFailed'));
+    }
+  }
+
   return (
     <>
       <button
@@ -84,6 +111,7 @@ export function ArticlesButton({ show_label = false }: ArticlesButtonProps = {})
           is_loading={is_loading}
           error={error}
           on_open={open_article}
+          on_delete={handle_delete_article}
           on_close={close_articles}
         />
       ) : null}

@@ -19,10 +19,47 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 };
 
 export const EN_TRANSLATIONS = {
-  'app.documentTitle': 'Markdown workspace',
+  'app.documentTitle': 'Peaf',
   'app.loadingWorkspace': 'Loading workspace',
   'app.sharedArticleTitle': 'Shared article',
-  'app.firstArticleTitle': 'First article',
+  'app.firstArticleTitle': 'Welcome to Peaf',
+  'app.firstArticleContent': `# Write in Markdown, keep it yours
+
+Peaf keeps your articles, your images, and your preferences right here in this browser. No account, no server, no waiting.
+
+## Local first by design
+
+Everything you write and every image you drop into the assets rail is stored locally in IndexedDB, so a reload never loses your work.
+
+> Your Markdown source stays clean, portable, and ready to share or export at any time.
+
+## What you can do here
+
+- Drop images into the assets rail and insert them with \`asset:\` links
+- Type \`/\` at the start of a line to insert headings, lists, quotes, or images
+- Share an entire article as a self-contained link in the URL
+- Export the preview to a paginated PDF with embedded images
+
+## Quick checklist
+
+- [x] Saved automatically in this browser
+- [x] Works offline with no account
+- [ ] Write your next draft
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl + S | Save now |
+| Tab | Indent |
+| Ctrl + Z | Undo |
+
+\`\`\`ts
+export function greet(name: string): string {
+  return \`Hello, \${name}\`;
+}
+\`\`\`
+`,
 
   'common.save': 'Save',
   'common.reset': 'Reset',
@@ -56,6 +93,7 @@ export const EN_TRANSLATIONS = {
   'toolbar.switchToDark': 'Switch to dark theme',
   'toolbar.switchToLight': 'Switch to light theme',
   'toolbar.moreActions': 'More article actions',
+  'toolbar.mobileDock': 'Article actions',
 
   'status.newArticleCreated': 'New article created.',
   'status.newArticleFailed': 'A new article could not be created.',
@@ -70,6 +108,7 @@ export const EN_TRANSLATIONS = {
   'status.markdownImportFailed': 'The Markdown file could not be imported.',
 
   'editor.title': 'Editor',
+  'editor.emptyPlaceholder': 'Start writing in Markdown...',
   'editor.wordCountOne': '{count} word',
   'editor.wordCountOther': '{count} words',
   'editor.slashKey': 'Insert block',
@@ -138,6 +177,9 @@ export const EN_TRANSLATIONS = {
   'articles.loadFailed': 'The articles could not be loaded. Try again.',
   'articles.editedAt': 'Edited {time}',
   'articles.current': 'Editing',
+  'articles.delete': 'Delete',
+  'articles.deleteNamed': 'Delete {title}',
+  'articles.deleteFailed': 'The article could not be deleted. Try again.',
 
   'markdownFile.dropTitle': 'Drop your Markdown file',
   'markdownFile.dropDescription':
@@ -200,10 +242,47 @@ export const EN_TRANSLATIONS = {
 export type TranslationKey = keyof typeof EN_TRANSLATIONS;
 
 export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
-  'app.documentTitle': 'Espacio de trabajo Markdown',
+  'app.documentTitle': 'Peaf',
   'app.loadingWorkspace': 'Cargando el espacio de trabajo',
   'app.sharedArticleTitle': 'Artículo compartido',
-  'app.firstArticleTitle': 'Primer artículo',
+  'app.firstArticleTitle': 'Te damos la bienvenida a Peaf',
+  'app.firstArticleContent': `# Escribe en Markdown y consérvalo contigo
+
+Peaf guarda tus artículos, tus imágenes y tus preferencias directamente en este navegador. Sin cuenta, sin servidor y sin esperas.
+
+## Local desde el principio
+
+Todo lo que escribes y cada imagen que sueltas en el panel de recursos se guarda de forma local en IndexedDB, así que recargar la página nunca borra tu trabajo.
+
+> Tu texto en Markdown permanece limpio, portátil y listo para compartir o exportar en cualquier momento.
+
+## Qué puedes hacer aquí
+
+- Soltar imágenes en el panel de recursos e insertarlas con enlaces \`asset:\`
+- Escribir \`/\` al inicio de una línea para insertar encabezados, listas, citas o imágenes
+- Compartir un artículo completo mediante un enlace en la URL
+- Exportar la vista previa a un PDF paginado con imágenes incrustadas
+
+## Lista rápida
+
+- [x] Guardado automático en este navegador
+- [x] Funciona sin conexión y sin cuenta
+- [ ] Escribir tu próximo borrador
+
+## Atajos de teclado
+
+| Atajo | Acción |
+| --- | --- |
+| Ctrl + S | Guardar ahora |
+| Tab | Indentar |
+| Ctrl + Z | Deshacer |
+
+\`\`\`ts
+export function saludar(nombre: string): string {
+  return \`Hola, \${nombre}\`;
+}
+\`\`\`
+`,
 
   'common.save': 'Guardar',
   'common.reset': 'Restablecer',
@@ -238,6 +317,7 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'toolbar.switchToDark': 'Cambiar al tema oscuro',
   'toolbar.switchToLight': 'Cambiar al tema claro',
   'toolbar.moreActions': 'Más acciones del artículo',
+  'toolbar.mobileDock': 'Acciones del artículo',
 
   'status.newArticleCreated': 'Se creó un artículo nuevo.',
   'status.newArticleFailed': 'No se pudo crear un artículo nuevo.',
@@ -253,6 +333,7 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
     'No se pudo importar el archivo Markdown.',
 
   'editor.title': 'Editor',
+  'editor.emptyPlaceholder': 'Empieza a escribir en Markdown...',
   'editor.wordCountOne': '{count} palabra',
   'editor.wordCountOther': '{count} palabras',
   'editor.slashKey': 'Para insertar bloques presiona',
@@ -321,6 +402,9 @@ export const ES_TRANSLATIONS: Record<TranslationKey, string> = {
   'articles.loadFailed': 'No se pudieron cargar los artículos. Inténtalo de nuevo.',
   'articles.editedAt': 'Editado {time}',
   'articles.current': 'Editando',
+  'articles.delete': 'Eliminar',
+  'articles.deleteNamed': 'Eliminar {title}',
+  'articles.deleteFailed': 'No se pudo eliminar el artículo. Inténtalo de nuevo.',
 
   'markdownFile.dropTitle': 'Suelta tu archivo Markdown',
   'markdownFile.dropDescription':
