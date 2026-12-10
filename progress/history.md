@@ -555,7 +555,7 @@ Measured in Chrome (fresh profile, light and dark):
 - The More menu is `fixed` at `right-4` above the island
   (`bottom-[calc(6rem_+_env(safe-area-inset-bottom))]`), starts hidden, keeps
   Escape and outside-pointer closing, and uses `rounded-none` buttons
-  throughout (Assets, Export PDF, Retry save, English/Español, theme, help).
+  throughout (Assets, Export PDF, Retry save, English/EspaÃ±ol, theme, help).
 - `Workspace.tsx`: added `max-md:pb-28` so the floating island never clips the
   status bar or editor content.
 - Added `LinkIcon` and `PlusIcon` to the shared SVG set, plus
@@ -604,4 +604,18 @@ Measured in Chrome (fresh profile, light and dark):
 - Added `max-md:pb-40` clearance and the safe-area bottom inset on the status
   bar. Updated `tests/test_mobile_shell.ts`; `npm test`: 33 files / 228 tests
   passing; `npm run build`: exit 0.
+
+
+## 2026-12-09 - docs: README refresh
+
+- Rewrote `README.md` around the product name **Peaf**: positioning, feature
+  tour (writing, images, preview/export, workspace), requirements, scripts,
+  usage, sharing/storage/privacy, project structure, stack, testing,
+  documentation index and the repository workflow.
+- Documented the real constraints: text-only share links in the URL fragment,
+  8,000-character warning, local images only in PDF, and the desktop/tablet/
+  phone layouts.
+- Aligned `tests/test_mobile_shell.ts` with the committed `MobileDock` shell
+  padding (`p-4`), which was still asserting the earlier `px-4 pt-3`; the
+  full `init.sh` suite is green again (33 files / 228 tests).
 

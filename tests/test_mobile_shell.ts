@@ -59,7 +59,7 @@ describe('mobile bottom action island', () => {
     expect(island).toContain('aria-label="Article actions"');
     expect(island).toContain('flex w-fit');
     expect(island).toContain('rounded-full');
-    expect(html).toContain('relative flex w-full justify-center px-4 pt-3 md:hidden');
+    expect(html).toContain('relative flex w-full justify-center p-4 md:hidden');
     expect(island).not.toContain('fixed');
   });
 
